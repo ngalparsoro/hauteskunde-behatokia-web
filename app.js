@@ -29,7 +29,7 @@ const PALETAK = {
     change: { same: "#4A5C6A", flip: "#F2B544", "new": "#4A7BAA" },
     zona: { Hegoalde: "#6FA39A", Iparralde: "#A98BC4", "Euskal Herria": "#F2B544", Azkenak: "#F2B544" },
     fondoa: "#0C131A", muga: "#0A1016", mugaEsk: "#D6E1E8", mugaLur: "#F2B544",
-    nabarmen: "#F6C866", marra: "rgba(214,225,232,.55)",
+    nabarmen: "#F6C866", halo: "#0A1016", zeharra: "rgba(10,16,22,.5)", marra: "rgba(214,225,232,.55)",
   },
   argi: {
     margin: [[2, "#6B1414"], [5, "#9E3620"], [10, "#CE6B33"], [20, "#E2A86B"], [Infinity, "#EFD3AC"]],
@@ -39,7 +39,7 @@ const PALETAK = {
     change: { same: "#93A5B2", flip: "#A97608", "new": "#36689B" },
     zona: { Hegoalde: "#3F7A70", Iparralde: "#7A5B9B", "Euskal Herria": "#8A5F05", Azkenak: "#8A5F05" },
     fondoa: "#E8EDF1", muga: "#55707F", mugaEsk: "#37506A", mugaLur: "#A97608",
-    nabarmen: "#7A5200", marra: "rgba(30,50,66,.55)",
+    nabarmen: "#7A5200", halo: "#FFFFFF", zeharra: "rgba(255,255,255,.65)", marra: "rgba(30,50,66,.55)",
   },
 };
 let MAPA_K = PALETAK.ilun;
@@ -103,7 +103,10 @@ const TESTUAK = {
       europeas: "Europar hauteskundeak", azkenak: "Azken hauteskundeak" },
     mailak: { eh: "Euskal Herria", eremua: "EAE · Nafarroa Garaia · Iparralde", territorio: "Herrialdeak", eskualdea: "Eskualdeak", barruti_elektorala: "Barrutiak (Batzar Nagusiak)",
       partido_judicial: "Barruti judizialak", zona_linguistica: "Hizkuntza-eremuak (Nafarroa)", legegile_barrutia: "Legegileen barrutiak (Iparraldea)", euskara_eremua: "Euskara-eremuak (ezagutza)",
+      hiri_funtzionala: "Hiri funtzionalak", isurialdea: "Isurialdeak", ibai_arroa: "Ibai-arroak",
+      udal_tamaina: "Udalerrien tamaina", ikasketa_maila: "Ikasketa-maila", errenta_maila: "Errenta",
       kantonamendua: "Kantonamenduak (Iparraldea)", muni: "Udalerriak", sec: "Sekzio zentsalak" },
+    mailaTaldeak: { geografikoak: "Adierazle geografikoak", soziodemografikoak: "Adierazle soziodemografikoak" },
     blokeak: { "Ezker subiranista": "Ezker subiranistak", "EAJ": "EAJ-Geroa Bai", "Alderdi Sozialista": "Alderdi Sozialistak",
       "Ezker estatala": "Ezker estatalak" },  // el resto, el nombre del bloque tal cual
     zonak: { Azkenak: "Azkenak", "Euskal Herria": "Euskal Herria", Hegoalde: "Hegoalde", Iparralde: "Iparralde" },
@@ -135,6 +138,18 @@ const TESTUAK = {
     irabazleaAldatu: "Irabazlea aldatu da", irabazleBera: "Irabazle bera", hautagaitza: "Hautagaitza", hautagaitzaBakarra: "Hautagaitza bakarra",
     alderdia: "Alderdia", ufDaturikEz: "Daturik ez · udal / foru aldea", ufDaturikEzTip: "Daturik ez udal / foru aldea kalkulatzeko",
     aggOharra: "Botoak familiaka batuta; tokiko zerrendak ez dira irabazle-kalkuluan sartzen.",
+    aggOharraEH: "Botoak familiaka batuta; tokiko zerrendak, guztiak batera, lehenak badira, eremua grisez.",
+    erreferentzia: (e) => `Euskal Herriko erreferentziako mediana: ${e}.`,
+    tarteAzalpena: { errenta_maila: "Kontsumo-unitateko errenta erabilgarriaren mediana, Euskal Herriko medianarekiko, 2023", ikasketa_maila: "15 urtetik gorakoetan goi-mailako ikasketak dituztenak, 2023" },
+    deskribapena: "Deskribapena", desk: { "udalerriak": "Osatzen duten udalerriak", "oharra": "Sakatu udalerri bat bere emaitzak ikusteko." },
+    zatia: "zatia", balioIzena: { "ibai_arroa": "udalerri zatituak: erroldaren %", "euskara_eremua": "% euskaldun", "udal_tamaina": "biztanle", "ikasketa_maila": "% goi-ikasketak", "errenta_maila": "errenta (mediana)" },
+    mailaDesk: { euskara_eremua: "Udalerri bakoitzeko euskaldunen ehunekoa (euskara ondo edo nahiko ondo hitz egiten dutenak): eremu euskalduna % 50 baino gehiago, mistoa % 30–50, erdalduna % 30 baino gutxiago. Ezagutza da, ez erabilera. Iturriak: Eustat, 2021eko zentsua (EAE); Nastat, hizkuntza-eremu bakoitzeko datua, behin-behinekoa (Nafarroa Garaia); VII. Inkesta Soziolinguistikoa, hiru eremutan (Iparraldea).",
+      hiri_funtzionala: "Gaindegiaren «Hiriburuen eremu funtzionalak XXI. mendeko geografian» txostenaren irizpidea (2020): Eurostaten hiri-eremu funtzionaletako udalerriak (hiria eta bertako langileen % 15 gutxienez hirira lanera joaten diren udalerriak), bakoitza bere eremuarekin; eremu horietatik kanpokoak, urbanizazio-mailaren arabera: bitarteko hiriguneak (hiri ertainak eta periferiak) edo landa eremua. Iturria: Eurostat, LAU 2019.",
+      isurialdea: "Udal-lurraren zatirik handiena zein isurialdetan dagoen: atlantikoa (Kantauri itsasora, Aturriren arroa barne) edo mediterraneoa (Ebroren arroa). Iturria: EU-Hydro (Copernicus).",
+      ibai_arroa: "MapaMeteoko klima-mapako arroak, txikienak ondokoarekin batuta. Hegoaldean sekzioka: sekzio bakoitza bere arroan, eta arro batean baino gehiagotan sekzioak dituen udalerria zatituta (Donostia: Urumea, Oiartzun eta Oria); sekziorik gabeko hauteskundeetan, erroldaren zatirik handiena duen arroan. Iparraldean, udal-lurraren zatirik handiena duen arroan. Iturria: EU-Hydro (Copernicus).",
+      udal_tamaina: "Udalerriaren biztanleria, Gaindegiaren txostenaren tarteetan. Iturriak: Barne Ministerioa, 2023ko udal hauteskundeak (Hegoaldea); INSEE (Iparraldea).",
+      ikasketa_maila: "15 urteko eta gehiagoko biztanleetatik goi-mailako ikasketak dituztenen ehunekoa (goi-mailako LH, unibertsitatea…), 2023: apala % 35 baino gutxiago, ertaina % 35–45, altua % 45 edo gehiago. Iturriak: INE, urteko zentsua (Hegoaldea); INSEE, zentsua (Iparraldea).",
+      errenta_maila: "Kontsumo-unitateko errenta erabilgarriaren mediana, 2023 (zergen ondoren eta prestazioak barne; etxeko errenta kontsumo-unitateen artean banatuta: lehen helduak 1, 14 urtetik gorako beste bakoitzak 0,5 eta haur bakoitzak 0,3): Euskal Herriko erreferentziako medianarekiko (udalerrietako medianak, biztanleriaren arabera haztatuta): pobrezia-atalasetik behera %60 baino gutxiago (EBren irizpidea; udalerririk badago bakarrik), apala %60–90, ertaina %90–110, altua %110 edo gehiago. Iturriak: INE, ADRH (Hegoaldea); INSEE, Filosofi (Iparraldea)." },
     ceraLbl: "Atzerriko botoa (CERA)", egoiliarrak: "egoiliarrak", ceraBarne: "Goiko emaitzetan batuta dago (lurraldeetan eta guztira). Mapako parte-hartzearen geruzak ez du barne hartzen (egoiliarrak).",
     ufAzalpena: "Alderdi edo bloke berak udal hauteskundeetan eta foru-parekoetan jasotako botoen aldea: EAEn Batzar Nagusiak eta Nafarroan Parlamentua (egun berean), Iparraldean kantonal hurbilenak. «Guztira»: aldeen batura erdia, hau da, bozkatzaileen zein zatik bozkatu duen bestela.",
     botoAldaketaOsoa: "boto aldaketa osoa", guztiraAukera: "Guztira (boto aldaketa osoa)",
@@ -198,7 +213,10 @@ const TESTUAK = {
       europeas: "Elecciones europeas", azkenak: "Últimas elecciones" },
     mailak: { eh: "Euskal Herria", eremua: "CAV · Nafarroa Garaia · Iparralde", territorio: "Territorios", eskualdea: "Comarcas", barruti_elektorala: "Circunscripciones (Juntas Generales)",
       partido_judicial: "Partidos judiciales", zona_linguistica: "Zonas lingüísticas (Navarra)", legegile_barrutia: "Circunscripciones legislativas (Iparralde)", euskara_eremua: "Zonas por conocimiento del euskera",
+      hiri_funtzionala: "Áreas urbanas funcionales", isurialdea: "Vertientes", ibai_arroa: "Cuencas fluviales",
+      udal_tamaina: "Tamaño del municipio", ikasketa_maila: "Nivel de estudios", errenta_maila: "Renta",
       kantonamendua: "Cantones (Iparralde)", muni: "Municipios", sec: "Secciones censales" },
+    mailaTaldeak: { geografikoak: "Indicadores geográficos", soziodemografikoak: "Indicadores sociodemográficos" },
     blokeak: { "Ezker subiranista": "Izquierdas soberanistas", "EAJ": "EAJ-PNV-Geroa Bai", "Alderdi Sozialista": "Partidos socialistas", "Ezker estatala": "Izquierdas estatales",
       "EH Bai + Ezkerrak": "EH Bai + izquierdas", "Zentroa": "Centro", "Eskuina": "Derecha", "Ultra eskuina": "Extrema derecha" },
     zonak: { Azkenak: "Últimas", "Euskal Herria": "Euskal Herria", Hegoalde: "Hegoalde", Iparralde: "Iparralde" },
@@ -228,6 +246,18 @@ const TESTUAK = {
     irabazleaAldatu: "Ha cambiado el ganador", irabazleBera: "Mismo ganador", hautagaitza: "Candidatura", hautagaitzaBakarra: "Candidatura única",
     alderdia: "Partido", ufDaturikEz: "Sin datos · diferencia municipales / forales", ufDaturikEzTip: "Sin datos para calcular la diferencia municipales / forales",
     aggOharra: "Votos sumados por familias; las listas locales no cuentan para calcular el ganador.",
+    aggOharraEH: "Votos sumados por familias; si las listas locales, todas juntas, quedan primeras, la zona va en gris.",
+    erreferentzia: (e) => `Mediana de referencia de Euskal Herria: ${e}.`,
+    tarteAzalpena: { errenta_maila: "Mediana de la renta disponible por unidad de consumo, respecto a la de Euskal Herria, 2023", ikasketa_maila: "Población de 15 años y más con estudios superiores, 2023" },
+    deskribapena: "Descripción", desk: { "udalerriak": "Municipios que la forman", "oharra": "Pulsa un municipio para ver sus resultados." },
+    zatia: "parte", balioIzena: { "ibai_arroa": "municipios partidos: % del censo", "euskara_eremua": "% euskaldunes", "udal_tamaina": "habitantes", "ikasketa_maila": "% estudios superiores", "errenta_maila": "renta (mediana)" },
+    mailaDesk: { euskara_eremua: "Porcentaje de euskaldunes de cada municipio (hablan euskera bien o bastante bien): zona euskalduna más del 50 %, mixta del 30 al 50 %, erdalduna menos del 30 %. Es conocimiento, no uso. Fuentes: Eustat, censo de 2021 (CAV); Nastat, dato de cada zona lingüística, provisional (Nafarroa Garaia); VII Encuesta Sociolingüística, en tres zonas (Iparralde).",
+      hiri_funtzionala: "Criterio del informe de Gaindegia «Hiriburuen eremu funtzionalak XXI. mendeko geografian» (2020): los municipios de las áreas urbanas funcionales de Eurostat (la ciudad y los municipios de los que al menos el 15 % de los ocupados va a trabajar a ella), cada uno con la suya; los de fuera, según su grado de urbanización: ciudades medianas y periferias (bitarteko hiriguneak) o zona rural (landa eremua). Fuente: Eurostat, LAU 2019.",
+      isurialdea: "Vertiente en la que cae la mayor parte del término municipal: atlántica (al Cantábrico, con la cuenca del Aturri) o mediterránea (cuenca del Ebro). Fuente: EU-Hydro (Copernicus).",
+      ibai_arroa: "Las cuencas del mapa del clima de MapaMeteo, las más pequeñas juntas a una vecina. En Hegoalde, por secciones: cada sección en su cuenca, y el municipio con secciones en varias, partido (Donostia: Urumea, Oiartzun y Oria); en las elecciones sin secciones, en la cuenca de la mayor parte de su censo. En Iparralde, en la de la mayor parte del término. Fuente: EU-Hydro (Copernicus).",
+      udal_tamaina: "Población del municipio, en los tramos del informe de Gaindegia. Fuentes: Ministerio del Interior, municipales de 2023 (Hegoalde); INSEE (Iparralde).",
+      ikasketa_maila: "Porcentaje de la población de 15 años y más con estudios superiores (FP de grado superior, universidad…), 2023: bajo, menos del 35 %; medio, 35–45 %; alto, 45 % o más. Fuentes: INE, censo anual (Hegoalde); INSEE, censo (Iparralde).",
+      errenta_maila: "Mediana de la renta disponible por unidad de consumo, 2023 (después de impuestos y con prestaciones; la renta del hogar repartida entre sus unidades de consumo: el primer adulto 1, cada otra persona de 14 años o más 0,5 y cada niño 0,3): respecto a la mediana de referencia de Euskal Herria (las medianas municipales, ponderadas por población): por debajo del umbral de pobreza, menos del 60 % (criterio de la UE; solo si hay algún municipio); baja, 60–90 %; media, 90–110 %; alta, 110 % o más. Fuentes: INE, ADRH (Hegoalde); INSEE, Filosofi (Iparralde)." },
     ceraLbl: "Voto exterior (CERA)", egoiliarrak: "residentes", ceraBarne: "Ya está sumado en los resultados de arriba (territorios y total). La capa de participación del mapa va sin él (residentes).",
     ufAzalpena: "Diferencia entre los votos de un mismo partido o bloque en las municipales y en su equivalente foral: Juntas Generales en la CAV y Parlamento en Navarra (el mismo día), cantonales más cercanas en Iparralde. «Total»: la mitad de la suma de las diferencias, es decir, la parte del electorado que votó distinto.",
     botoAldaketaOsoa: "cambio total de voto", guztiraAukera: "Total (cambio total de voto)",
@@ -288,7 +318,10 @@ const TESTUAK = {
       europeas: "Élections européennes", azkenak: "Dernières élections" },
     mailak: { eh: "Euskal Herria", eremua: "CAB · Nafarroa Garaia · Iparralde", territorio: "Provinces", eskualdea: "Comarques", barruti_elektorala: "Circonscriptions (Juntes générales)",
       partido_judicial: "Districts judiciaires", zona_linguistica: "Zones linguistiques (Navarre)", legegile_barrutia: "Circonscriptions législatives (Iparralde)", euskara_eremua: "Zones selon la connaissance du basque",
+      hiri_funtzionala: "Aires urbaines fonctionnelles", isurialdea: "Versants", ibai_arroa: "Bassins versants",
+      udal_tamaina: "Taille des communes", ikasketa_maila: "Niveau d'études", errenta_maila: "Revenu",
       kantonamendua: "Cantons (Iparralde)", muni: "Communes", sec: "Sections (recensement) · bureaux de vote" },
+    mailaTaldeak: { geografikoak: "Indicateurs géographiques", soziodemografikoak: "Indicateurs sociodémographiques" },
     blokeak: { "Ezker subiranista": "Gauches souverainistes", "EAJ": "EAJ-PNB-Geroa Bai", "Alderdi Sozialista": "Partis socialistes", "Ezker estatala": "Gauches nationales",
       "EH Bai + Ezkerrak": "EH Bai + gauches", "Zentroa": "Centre", "Eskuina": "Droite", "Ultra eskuina": "Extrême droite" },
     zonak: { Azkenak: "Dernières", "Euskal Herria": "Euskal Herria", Hegoalde: "Hegoalde", Iparralde: "Iparralde" },
@@ -318,6 +351,18 @@ const TESTUAK = {
     irabazleaAldatu: "Le vainqueur a changé", irabazleBera: "Même vainqueur", hautagaitza: "Candidature", hautagaitzaBakarra: "Candidature unique",
     alderdia: "Parti", ufDaturikEz: "Pas de données · écart municipales / forales", ufDaturikEzTip: "Pas de données pour calculer l'écart municipales / forales",
     aggOharra: "Voix additionnées par familles ; les listes locales ne comptent pas pour le vainqueur.",
+    aggOharraEH: "Voix additionnées par familles ; si les listes locales, toutes ensemble, arrivent en tête, la zone est en gris.",
+    erreferentzia: (e) => `Médiane de référence du Pays basque : ${e}.`,
+    tarteAzalpena: { errenta_maila: "Revenu disponible médian par unité de consommation, par rapport à celui du Pays basque, 2023", ikasketa_maila: "Part des 15 ans ou plus diplômés du supérieur, 2023" },
+    deskribapena: "Description", desk: { "udalerriak": "Communes qui la composent", "oharra": "Cliquez sur une commune pour voir ses résultats." },
+    zatia: "partie", balioIzena: { "ibai_arroa": "communes partagées : % des électeurs", "euskara_eremua": "% bascophones", "udal_tamaina": "habitants", "ikasketa_maila": "% diplômés du supérieur", "errenta_maila": "revenu (médiane)" },
+    mailaDesk: { euskara_eremua: "Pourcentage de bascophones de chaque commune (parlent bien ou assez bien le basque) : zone bascophone plus de 50 %, mixte de 30 à 50 %, non bascophone moins de 30 %. Il s'agit de connaissance, pas d'usage. Sources : Eustat, recensement 2021 (CAB) ; Nastat, donnée de chaque zone linguistique, provisoire (Nafarroa Garaia) ; VIIe Enquête sociolinguistique, en trois zones (Iparralde).",
+      hiri_funtzionala: "Critère du rapport de Gaindegia « Hiriburuen eremu funtzionalak XXI. mendeko geografian » (2020) : les communes des aires urbaines fonctionnelles d'Eurostat (la ville et les communes dont au moins 15 % des actifs occupés vont y travailler), chacune avec la sienne ; les autres, selon leur degré d'urbanisation : villes moyennes et périphéries (bitarteko hiriguneak) ou zone rurale (landa eremua). Source : Eurostat, LAU 2019.",
+      isurialdea: "Versant où se trouve la plus grande partie du territoire communal : atlantique (vers le golfe de Gascogne, bassin de l'Adour compris) ou méditerranéen (bassin de l'Èbre). Source : EU-Hydro (Copernicus).",
+      ibai_arroa: "Les bassins de la carte du climat de MapaMeteo, les plus petits réunis à un voisin. En Hegoalde, par sections : chaque section dans son bassin, et la commune qui a des sections dans plusieurs, partagée (Donostia : Urumea, Oiartzun et Oria) ; aux élections sans sections, dans le bassin de la plus grande partie de ses électeurs. En Iparralde, dans celui de la plus grande partie du territoire. Source : EU-Hydro (Copernicus).",
+      udal_tamaina: "Population de la commune, selon les tranches du rapport de Gaindegia. Sources : ministère de l'Intérieur espagnol, municipales 2023 (Hegoalde) ; INSEE (Iparralde).",
+      ikasketa_maila: "Part de la population de 15 ans ou plus diplômée de l'enseignement supérieur, 2023 : faible, moins de 35 % ; moyen, 35–45 % ; élevé, 45 % ou plus. Sources : INE, recensement annuel (Hegoalde) ; INSEE, recensement (Iparralde).",
+      errenta_maila: "Médiane du revenu disponible par unité de consommation, 2023 (après impôts et prestations comprises ; le revenu du ménage divisé par ses unités de consommation : 1 pour le premier adulte, 0,5 pour chaque autre personne de 14 ans ou plus, 0,3 par enfant) : par rapport à la médiane de référence du Pays basque (les médianes communales, pondérées par la population) : sous le seuil de pauvreté, moins de 60 % (critère de l'UE ; seulement s'il y a une commune) ; faible, 60–90 % ; moyen, 90–110 % ; élevé, 110 % ou plus. Sources : INE, ADRH (Hegoalde) ; INSEE, Filosofi (Iparralde)." },
     ceraLbl: "Vote des résidents à l'étranger (CERA)", egoiliarrak: "résidents", ceraBarne: "Déjà inclus dans les résultats ci-dessus (territoires et total). La couche de participation de la carte ne le compte pas (résidents).",
     ufAzalpena: "Écart entre les voix d'un même parti ou bloc aux municipales et à leur équivalent « foral » : Juntes générales en CAB et Parlement en Navarre (le même jour), cantonales les plus proches en Iparralde. « Total » : la moitié de la somme des écarts, c'est-à-dire la part de l'électorat qui a voté différemment.",
     botoAldaketaOsoa: "changement de vote total", guztiraAukera: "Total (changement de vote total)",
@@ -378,7 +423,10 @@ const TESTUAK = {
       europeas: "European elections", azkenak: "Latest elections" },
     mailak: { eh: "Euskal Herria", eremua: "BAC · Nafarroa Garaia · Iparralde", territorio: "Provinces", eskualdea: "Districts", barruti_elektorala: "Constituencies (General Assemblies)",
       partido_judicial: "Judicial districts", zona_linguistica: "Language zones (Navarre)", legegile_barrutia: "Legislative constituencies (Iparralde)", euskara_eremua: "Areas by knowledge of Basque",
+      hiri_funtzionala: "Functional urban areas", isurialdea: "Drainage slopes", ibai_arroa: "River basins",
+      udal_tamaina: "Municipality size", ikasketa_maila: "Education level", errenta_maila: "Income",
       kantonamendua: "Cantons (Iparralde)", muni: "Municipalities", sec: "Census sections" },
+    mailaTaldeak: { geografikoak: "Geographic indicators", soziodemografikoak: "Socio-demographic indicators" },
     blokeak: { "Ezker subiranista": "Pro-independence left parties", "EAJ": "EAJ-PNV-Geroa Bai", "Alderdi Sozialista": "Socialist parties", "Ezker estatala": "State-wide left parties",
       "EH Bai + Ezkerrak": "EH Bai + left parties", "Zentroa": "Centre", "Eskuina": "Right", "Ultra eskuina": "Far right" },
     zonak: { Azkenak: "Latest", "Euskal Herria": "Euskal Herria", Hegoalde: "Hegoalde", Iparralde: "Iparralde" },
@@ -408,6 +456,18 @@ const TESTUAK = {
     irabazleaAldatu: "Winner changed", irabazleBera: "Same winner", hautagaitza: "Candidacy", hautagaitzaBakarra: "Single candidacy",
     alderdia: "Party", ufDaturikEz: "No data · local / provincial gap", ufDaturikEzTip: "No data to compute the local / provincial gap",
     aggOharra: "Votes added up by party family; local lists do not count towards the winner.",
+    aggOharraEH: "Votes added up by party family; if local lists, taken together, come first, the area is shown in grey.",
+    erreferentzia: (e) => `Euskal Herria reference median: ${e}.`,
+    tarteAzalpena: { errenta_maila: "Median disposable income per consumption unit, relative to Euskal Herria's, 2023", ikasketa_maila: "People aged 15 and over with tertiary education, 2023" },
+    deskribapena: "Description", desk: { "udalerriak": "Municipalities in this area", "oharra": "Click a municipality to see its results." },
+    zatia: "part", balioIzena: { "ibai_arroa": "split municipalities: % of electorate", "euskara_eremua": "% Basque speakers", "udal_tamaina": "inhabitants", "ikasketa_maila": "% tertiary education", "errenta_maila": "income (median)" },
+    mailaDesk: { euskara_eremua: "Share of Basque speakers in each municipality (speak Basque well or quite well): Basque-speaking area over 50%, mixed 30–50%, Spanish/French-speaking under 30%. This is knowledge, not use. Sources: Eustat, 2021 census (BAC); Nastat, figure for each language zone, provisional (Nafarroa Garaia); 7th Sociolinguistic Survey, in three areas (Iparralde).",
+      hiri_funtzionala: "Criterion of Gaindegia's report «Hiriburuen eremu funtzionalak XXI. mendeko geografian» (2020): municipalities in Eurostat functional urban areas (the city and the municipalities from which at least 15% of employed residents commute to it), each with its own; the rest by degree of urbanisation: towns and suburbs (bitarteko hiriguneak) or rural areas (landa eremua). Source: Eurostat, LAU 2019.",
+      isurialdea: "Drainage slope where most of the municipality's land lies: Atlantic (to the Bay of Biscay, including the Adour basin) or Mediterranean (Ebro basin). Source: EU-Hydro (Copernicus).",
+      ibai_arroa: "The basins of MapaMeteo's climate map, the smallest merged with a neighbour. In Hegoalde, by census section: each section in its basin, and a municipality with sections in several, split (Donostia: Urumea, Oiartzun and Oria); in elections without sections, in the basin holding most of its electorate. In Iparralde, in the one with most of its land. Source: EU-Hydro (Copernicus).",
+      udal_tamaina: "Municipal population, in the bands of Gaindegia's report. Sources: Spanish Ministry of the Interior, 2023 local elections (Hegoalde); INSEE (Iparralde).",
+      ikasketa_maila: "Share of people aged 15 and over with tertiary education, 2023: low, under 35%; medium, 35–45%; high, 45% or more. Sources: INE, annual census (Hegoalde); INSEE, census (Iparralde).",
+      errenta_maila: "Median disposable income per consumption unit, 2023 (after taxes, including benefits; household income divided by its consumption units: 1 for the first adult, 0.5 for each other person aged 14 or over, 0.3 per child): relative to the Euskal Herria reference median (municipal medians weighted by population): below the poverty line, under 60% (EU criterion; only if any municipality falls there); low, 60–90%; medium, 90–110%; high, 110% or more. Sources: INE, ADRH (Hegoalde); INSEE, Filosofi (Iparralde)." },
     ceraLbl: "Vote from abroad (CERA)", egoiliarrak: "residents", ceraBarne: "Already added to the results above (territories and total). The map's turnout layer leaves it out (residents only).",
     ufAzalpena: "Gap between the votes of the same party or bloc in local elections and in their provincial-level counterpart: General Assemblies in the BAC and Parliament in Navarre (same day), the nearest cantonal elections in Iparralde. «Total»: half the sum of the gaps, i.e. the share of voters who voted differently.",
     botoAldaketaOsoa: "total vote shift", guztiraAukera: "Total (total vote shift)",
@@ -495,7 +555,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "1388f40e33ba";
+const VERSION = "b0ae8bfe0d68";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -591,22 +651,27 @@ const aurrekoa = (k) => { const ks = [...aurrekoKat(), ...hauteskundeak()].filte
 // Por defecto, "Azkenak": las últimas elecciones de la categoría en cada zona, en un solo mapa
 const azkena = () => hauteskundeak().find(k => zona(k) === "Azkenak") || hauteskundeak().at(-1);
 state.hauteskundea = azkena(); state.konparatu = aurrekoa(state.hauteskundea) || state.hauteskundea;
-// ---- estado en la URL: #k=estatu&y=presidenciales_2022-04&m=winner&s=48020&p=-1.6,43.0,8.2 ----
+// ---- estado en la URL: #k=estatu&y=presidenciales_2022-04&m=winner&e=eskualdea&s=48020&p=-1.6,43.0,8.2 ----
 // Así una vista concreta se puede compartir con un enlace. Se lee al abrir y se reescribe en cada cambio.
 const URL0 = new URLSearchParams(location.hash.slice(1));
 if (INDEX.kategoriak[URL0.get("k")]) state.mapa = URL0.get("k");
 state.hauteskundea = hauteskundeak().includes(URL0.get("y")) ? URL0.get("y") : azkena();
 state.konparatu = hauteskundeak().includes(URL0.get("c")) ? URL0.get("c") : aurrekoa(state.hauteskundea) || state.hauteskundea;
 if (MODOS.includes(URL0.get("m"))) state.modua = URL0.get("m");
-if (["eserlekuak", "bilakaera"].includes(URL0.get("f"))) state.fitxa = URL0.get("f");  // pestaña del panel
+if (["eserlekuak", "bilakaera", "deskribapena"].includes(URL0.get("f"))) state.fitxa = URL0.get("f");  // pestaña del panel
 // (la fecha va con tres decimales: noviembre de 2019 = 2019.833, un poco antes de la elección; nunca antes de ella)
 if (zona(state.hauteskundea) !== "Azkenak") state.denboraT = URL0.has("t") && Number.isFinite(+URL0.get("t")) ? Math.max(+URL0.get("t"), dataZ(state.hauteskundea)) : dataZ(state.hauteskundea);
 state.bakarrik = URL0.get("b") === "1" && zona(state.hauteskundea) !== "Azkenak";
 const POS_URL = (URL0.get("p") || "").split(",").map(Number);
+// nivel elegido en el selector (sin «e», «auto»: el del zoom). Las zonas de toda Euskal Herria (euskara, adierazleak) solo
+// se ven eligiéndolo, así que un enlace a una de ellas lo necesita
+const mailaUrlan = (l) => l === "muni" || l in INDEX.levels;
+if (mailaUrlan(URL0.get("e"))) state.maila = URL0.get("e");
 function urlaIdatzi() {
   const q = new URLSearchParams({ k: state.mapa, y: state.hauteskundea, m: state.modua });
   if (state.modua === "compare") q.set("c", state.konparatu);
   if (state.modua === "udalforal" && state.ufAlderdia !== "__guztira") q.set("u", state.ufAlderdia);
+  if (mailaUrlan(state.maila)) q.set("e", state.maila);
   if (state.hautatua) q.set("s", state.hautatua);
   if (state.fitxa !== "emaitzak") q.set("f", state.fitxa);
   if (HIZK !== "eu") q.set("l", HIZK);
@@ -708,7 +773,9 @@ function ehErregistroa(k) {
   if (!ehBatuak[clave]) ehBatuak[clave] = batu(partes);
   return ehBatuak[clave];
 }
-function batu(rs) {  // suma de resúmenes (agg.eh) de varias convocatorias
+// suma de resúmenes de varias convocatorias: el total (agg.eh) o una zona de toda Euskal Herria (n, su nombre; en ellas las
+// listas locales pueden ganar también en las municipales, como en web_datuak.aggregate)
+function batu(rs, n = "Euskal Herria", tokikoak = state.mapa !== "udal") {
   const S = (f) => rs.reduce((a, r) => a + (f(r) || 0), 0);
   const censo = S(r => r.censo), vc = S(r => r.vc), votantes = S(r => r.part * r.censo / 100);
   // con voto exterior en alguna: la participación de los residentes, sin él (la de la capa del mapa)
@@ -718,11 +785,11 @@ function batu(rs) {  // suma de resúmenes (agg.eh) de varias convocatorias
     listas.forEach(l => l.forEach(c => v.set(c[0], (v.get(c[0]) || 0) + c[2])));
     wons.forEach(w => Object.entries(w || {}).forEach(([f, n]) => won[f] = (won[f] || 0) + n));
     const c = [...v].sort((a, b) => b[1] - a[1]).map(([f, n]) => [f, f, n, vc ? Math.round(10000 * n / vc) / 100 : null, 0]);
-    const comp = state.mapa === "udal" ? c.filter(x => x[0] !== "LOCAL") : c, g = comp[0] || c[0], s2 = comp[1];  // fuera de las municipales, también pueden ganar
+    const comp = tokikoak ? c : c.filter(x => x[0] !== "LOCAL"), g = comp[0] || c[0], s2 = comp[1];  // fuera de las municipales, también pueden ganar
     return { c, won, g: g && g[0], gf: g && g[0], gp: g && g[3], s: s2 && s2[0], sp: s2 && s2[3],
              m: g && s2 ? Math.round((g[3] - s2[3]) * 100) / 100 : null };
   };
-  return { n: "Euskal Herria", t: "Euskal Herria", pob: S(r => r.pob), censo, vc, esc: S(r => r.esc), nm: S(r => r.nm), la: false,
+  return { n, t: "Euskal Herria", pob: S(r => r.pob), censo, vc, esc: S(r => r.esc), nm: S(r => r.nm), la: false,
            part: censo ? Math.round(10000 * votantes / censo) / 100 : null,
            ...(ce && censo > ce[0] ? { ce, pE: Math.round(10000 * (votantes - ce[1]) / (censo - ce[0])) / 100 } : {}),
            ...junta(rs.map(r => r.c), rs.map(r => r.won)), B: junta(rs.map(r => r.B.c), rs.map(r => r.B.won)) };
@@ -786,9 +853,22 @@ function sekzioBatera(id, y = state.hauteskundea) {
 // El registro de un área dentro de un único conjunto de datos (sin mirar los complementos)
 const erregistroDatuetan = (dd, level, id) => level === "muni" ? dd.muni[id] : level === "sec" ? sekzioa(dd, String(id))
                                                                 : dd.agg[level] && dd.agg[level][id];
+// Zona de toda Euskal Herria (euskara, adierazleak): cruza las piezas del mapa, así que es la suma de lo que tiene cada
+// una (con el puntero, Heg. 2023 + Ipa. 2026…), no solo lo de la elección elegida
+const zonaBatuak = {};
+function ehZonaErregistroa(level, id, ks) {
+  const rs = ks.map(datuak).filter(Boolean).map(dd => erregistroDatuetan(dd, level, id)).filter(Boolean);
+  if (rs.length <= 1) return rs[0] || null;
+  const giltza = `${level}|${id}|${ks.join("+")}`;
+  if (zonaBatuak[giltza]) return zonaBatuak[giltza];
+  const r = batu(rs, rs[0].n, true);
+  if (ks.every(datuak)) zonaBatuak[giltza] = r;  // con todas las piezas ya cargadas
+  return r;
+}
 function erregistroGordina(level, id, y) {
   const d = datuak(y); if (!d) return null;
   if (level === "eh") return id === estaldura(y) ? ehErregistroa(y || state.hauteskundea) : null;
+  if (String(id).startsWith("Euskal Herria|")) { const k = y || state.hauteskundea; return ehZonaErregistroa(level, id, [k, ...osagK(k)]); }
   const en = (dd) => erregistroDatuetan(dd, level, id);
   const propio = en(d); if (propio) return propio;
   for (const x of osagK(y)) { const dd = datuak(x); const r = dd && en(dd); if (r) return r; }
@@ -805,6 +885,11 @@ function aurrekoErregistroa(level, id) {
     const giltza = "aurreko:" + P.join("+");
     const r = zatiak.length === 1 ? zatiak[0] : (ehBatuak[giltza] = ehBatuak[giltza] || batu(zatiak));
     return ikusp(r, "eh", id);
+  }
+  if (String(id).startsWith("Euskal Herria|")) {  // zona de toda Euskal Herria: la anterior de cada pieza que la tiene, sumadas
+    const nireak = osagaiak().filter(x => datuak(x) && erregistroDatuetan(datuak(x), level, id)), aur = nireak.map(aurrekoa);
+    if (!nireak.length || aur.some(x => !x || !datuak(x) || !erregistroDatuetan(datuak(x), level, id))) return null;
+    return ikusp(ehZonaErregistroa(level, id, aur), level, id);
   }
   for (const x of P) {
     const dd = datuak(x), s = String(id);
@@ -994,10 +1079,23 @@ function garbitu(key) {
   const fc = GEO[key];
   // nivel "eh": solo el polígono del ámbito de la convocatoria (no pintar Iparralde con datos de Hegoalde)
   const feats = key === "eh" ? fc.features.filter(f => f.id === estaldura()) : fc.features;
+  // zonas de toda Euskal Herria: un trozo por ámbito («e»: EAE, Nafarroa, Iparralde); donde no hay elección (una de
+  // Hegoalde, en Iparralde) no se pinta con los datos de los demás
+  const ehZonak = feats.some(f => f.properties.e) ? zonak(state.hauteskundea) : null;
   for (const f of feats) {
+    if (ehZonak && f.properties.e && !ehZonak.has(f.properties.e)) { f.properties.c = NODATA; f.properties.z = "kanpoan"; continue; }
     f.properties.c = color(key, f.id);
     const z = f.properties.c === NODATA ? hutsunea(key, f.id) : null;  // solo los vacíos: ahorra calcular dos veces
     if (z) f.properties.z = z; else delete f.properties.z;
+  }
+  // zona sociodemográfica (tamaño, estudios, renta) elegida: las demás, rayadas, cada una en una dirección (la elegida,
+  // limpia); en las geográficas no hace falta: cada zona es un trozo de mapa que se ve
+  if (ehZonak && ((INDEX.mailaTaldeak || {}).soziodemografikoak || []).includes(key)) {
+    const hau = String(state.hautatua || ""), hautatuta = feats.some(f => String(f.id) === hau);
+    for (const f of feats) {
+      const m = hautatuta && String(f.id) !== hau && !f.properties.z ? zeharra(key, f.properties.name) : null;
+      if (m) f.properties.mz = m; else delete f.properties.mz;
+    }
   }
   // una elección concreta: solo se dibuja el territorio que vota en ella (lo de fuera ni se raya)
   const ikusgai = bakarrikDa() ? feats.filter(f => f.properties.z !== "kanpoan") : feats;
@@ -1046,17 +1144,30 @@ for (const k in GEO) sources[k] = { type: "geojson", data: { type: "FeatureColle
 const capas = [{ id: "fondo", type: "background", paint: { "background-color": MAPA_K.fondoa } },
                { id: "sat", type: "raster", source: "sat" },
                { id: "orto", type: "raster", source: "orto", minzoom: IRUDIAK.ortoMinZoom }];
+// Opacidad del relleno: más al pasar por encima y, más aún y fija, la del elegido (que se vea también sobre el satélite
+// del sur); sin satélite, casi opaco. [elegido, encima, el resto]
+const opakutasunak = () => (state.satelitea ? [.92, .85, .62] : [1, .96, .9]);
+const betegarria = () => { const [h, g, b] = opakutasunak();
+  return ["case", ["boolean", ["feature-state", "sel"], false], h, ["boolean", ["feature-state", "hover"], false], g, b]; };
 for (const k in GEO) capas.push(
   { id: k + "-fill", type: "fill", source: k, layout: { visibility: "none" },
     paint: { "fill-color": ["coalesce", ["get", "c"], NODATA],
-             "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], .85, .62] } },
+             "fill-opacity": betegarria() } },
+  // zonas de toda Euskal Herria: con una elegida, las demás rayadas, cada una en una dirección («mz»), para distinguirlas
+  // aunque gane en ellas el mismo
+  { id: k + "-zeharra", type: "fill", source: k, layout: { visibility: "none" }, filter: ["has", "mz"],
+    paint: { "fill-pattern": ["get", "mz"] } },
   // daturik gabeko eremuak, marradunak (zergatia argibidean)
   { id: k + "-hutsa", type: "fill", source: k, layout: { visibility: "none" }, filter: ["has", "z"],
     paint: { "fill-pattern": "marra", "fill-opacity": .9 } },
+  // el borde del elegido, con un halo oscuro (claro en la paleta clara) debajo: se distingue sobre cualquier fondo, también
+  // sobre los naranjas de «Lehian dauden eremuak» y el satélite del sur
+  { id: k + "-halo", type: "line", source: k, layout: { visibility: "none" },
+    paint: { "line-color": MAPA_K.halo, "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 4.9, 0], "line-blur": .5 } },
   { id: k + "-line", type: "line", source: k, layout: { visibility: "none" },
     paint: { "line-color": ["case", ["boolean", ["feature-state", "sel"], false], MAPA_K.nabarmen,
                             ["boolean", ["feature-state", "hover"], false], MAPA_K.nabarmen, MAPA_K.muga],
-             "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.6,
+             "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.25,
                             ["boolean", ["feature-state", "hover"], false], 2.2, .7] } });
 // Enclaves (Trebiñu, Argantzun y Villaverde Turtzioz): solo en las municipales y las europeas, y solo en el total de
 // Euskal Herria (scripts/konfig.py, ENKLABEAK). No están en el polígono de Euskal Herria ni en ningún nivel agregado:
@@ -1065,7 +1176,10 @@ for (const k in GEO) capas.push(
 const ENKLABEAK = INDEX.enklabeak || [];
 sources.enklabeak = { type: "geojson", data: { type: "FeatureCollection", features: [] } };
 capas.push({ id: "enklabeak-fill", type: "fill", source: "enklabeak", layout: { visibility: "none" },
-  paint: { "fill-color": ["coalesce", ["get", "c"], NODATA], "fill-opacity": .62 } });
+  paint: { "fill-color": ["coalesce", ["get", "c"], NODATA], "fill-opacity": opakutasunak()[2] } },
+  // la trama de su zona sociodemográfica cuando hay otra elegida, como el resto de la zona
+  { id: "enklabeak-zeharra", type: "fill", source: "enklabeak", layout: { visibility: "none" }, filter: ["has", "mz"],
+    paint: { "fill-pattern": ["get", "mz"] } });
 // Límites de los niveles superiores, siempre encima aunque el mapa muestre un nivel inferior:
 // herrialdes (dorado, más grueso), eskualdeak y, con las secciones, municipios
 sources["muga-lur"] = { type: "geojson", data: GEO.territorio };
@@ -1088,8 +1202,21 @@ let estiloaPrest = false; map.once("style.load", () => { estiloaPrest = true; })
 const MUGIKORRA = matchMedia("(max-width: 900px)");  // móvil y tableta
 if (MUGIKORRA.matches && !(POS_URL.length === 3 && POS_URL.every(Number.isFinite)))
   map.fitBounds(MAPA.ehMugak, { padding: { top: 130, bottom: 250, left: 6, right: 6 }, animate: false });
-// trama de rayas para los eremuak sin datos (se crea cuando el estilo la pide)
+// trama de rayas para los eremuak sin datos (se crea cuando el estilo la pide); y las de las zonas no elegidas
+// («zeharra-0…3»: / \ | —), más finas y en el color que destaca sobre los de los partidos
+const ZEHARRAK = [[[0, 1, 1, 0], [-0.5, 0.5, 0.5, -0.5], [0.5, 1.5, 1.5, 0.5]], [[0, 0, 1, 1], [-0.5, 0.5, 0.5, 1.5], [0.5, -0.5, 1.5, 0.5]],
+                  [[0.5, 0, 0.5, 1]], [[0, 0.5, 1, 0.5]]];
+// la trama de una zona: la de su puesto en el orden del nivel (index.json, eremuOrdena), siempre la misma
+const zeharraZenb = (l, izena) => { const o = ((INDEX.eremuOrdena || {})[l] || []).indexOf(izena); return (o < 0 ? 0 : o) % ZEHARRAK.length; };
+const zeharra = (l, izena) => `zeharra-${zeharraZenb(l, izena)}`;
 map.on("styleimagemissing", (e) => {
+  const zm = /^zeharra-(\d)$/.exec(e.id);
+  if (zm && !map.hasImage(e.id)) {
+    const n = 10, cv = document.createElement("canvas"); cv.width = cv.height = n;
+    const c = cv.getContext("2d"); c.strokeStyle = MAPA_K.zeharra; c.lineWidth = 1.3; c.beginPath();
+    for (const [x0, y0, x1, y1] of ZEHARRAK[+zm[1]]) { c.moveTo(x0 * n, y0 * n); c.lineTo(x1 * n, y1 * n); }
+    c.stroke(); map.addImage(e.id, c.getImageData(0, 0, n, n)); return;
+  }
   if (e.id !== "marra" || map.hasImage("marra")) return;
   const n = 8, cv = document.createElement("canvas"); cv.width = cv.height = n;
   const c = cv.getContext("2d"); c.strokeStyle = MAPA_K.marra; c.lineWidth = 1.4;
@@ -1120,19 +1247,28 @@ function enklabeakEzarri() {
   const ikusi = ENKLABEAK.length && enklabeakDaude();
   for (const k of ["muni", "sec"]) {
     map.setFilter(k + "-fill", ikusi ? null : enklabeakGabe); map.setFilter(k + "-line", ikusi ? null : enklabeakGabe);
+    map.setFilter(k + "-halo", ikusi ? null : enklabeakGabe);
     map.setFilter(k + "-hutsa", ikusi ? ["has", "z"] : ["all", ["has", "z"], enklabeakGabe]);
   }
   mugakIragazi(ikusi);
   // capa propia por encima del nivel municipal: con poco zoom (vista de Euskal Herria), el color del conjunto
   const a = autoMailak(), eh = a.find((x) => x[0] === "eh"), muni = a.find((x) => x[0] === "muni");
   const goikoa = state.maila === "auto" ? true : !["muni", "sec"].includes(state.maila);
-  map.setLayoutProperty("enklabeak-fill", "visibility", ikusi && goikoa && GEO.muni.features.length ? "visible" : "none");
+  for (const geruza of ["enklabeak-fill", "enklabeak-zeharra"])
+    map.setLayoutProperty(geruza, "visibility", ikusi && goikoa && GEO.muni.features.length ? "visible" : "none");
   if (!ikusi || !GEO.muni.features.length) return;
-  map.setLayerZoomRange("enklabeak-fill", 0, state.maila === "auto" ? muni[1] : 24);
+  for (const geruza of ["enklabeak-fill", "enklabeak-zeharra"]) map.setLayerZoomRange(geruza, 0, state.maila === "auto" ? muni[1] : 24);
+  const soz = ((INDEX.mailaTaldeak || {}).soziodemografikoak || []).includes(mailaAktiboa());
+  const hautatuta = soz && String(state.hautatua || "").startsWith("Euskal Herria|");
   const ehKolorea = color("eh", estaldura()), ehBista = state.maila === "eh";
-  const fs = GEO.muni.features.filter((f) => ENKLABEAK.includes(String(f.id))).map((f) => ({ ...f,
-    properties: { ...f.properties, c: ehBista ? ehKolorea : color("muni", String(f.id)), ceh: ehKolorea } }));
+  // en una zona de toda Euskal Herria (euskara, adierazleak) el enclave cuenta en ella: su color
+  const l = mailaAktiboa(), zonaId = (i) => { const z = (INDEX.enklabeZonak || {})[i]; return z && z[l] ? `Euskal Herria|${z[l]}` : null; };
+  const fs = GEO.muni.features.filter((f) => ENKLABEAK.includes(String(f.id))).map((f) => { const zid = zonaId(String(f.id));
+    const mz = hautatuta && zid && zid !== state.hautatua ? zeharra(l, zid.split("|")[1]) : null;
+    return { ...f, properties: { ...f.properties, c: ehBista ? ehKolorea : zid ? color(l, zid) : color("muni", String(f.id)), ceh: ehKolorea,
+                                 ...(zid ? { zid } : {}), ...(mz ? { mz } : {}) } }; });
   map.getSource("enklabeak").setData({ type: "FeatureCollection", features: fs });
+  enklabeakNabarmendu();
   // en automático: color de Euskal Herria mientras se ve el nivel «eh», luego el suyo
   map.setPaintProperty("enklabeak-fill", "fill-color", state.maila === "auto" && eh
     ? ["step", ["zoom"], ["coalesce", ["get", "ceh"], NODATA], eh[2], ["coalesce", ["get", "c"], NODATA]] : ["coalesce", ["get", "c"], NODATA]);
@@ -1157,7 +1293,7 @@ function ezarriMaila() {
   enklabeakEzarri();
   for (const k in GEO) {
     const vis = state.maila === "auto" ? autoMailak().some(a => a[0] === k) : k === state.maila;
-    for (const suf of ["-fill", "-hutsa", "-line"]) {
+    for (const suf of ["-fill", "-zeharra", "-hutsa", "-halo", "-line"]) {
       map.setLayoutProperty(k + suf, "visibility", vis ? "visible" : "none");
       if (vis) {
         const a = state.maila === "auto" ? autoMailak().find(x => x[0] === k) : null;
@@ -1168,6 +1304,12 @@ function ezarriMaila() {
   }
 }
 
+// Los enclaves de la zona elegida (en una de toda Euskal Herria), tan intensos como ella: su capa no tiene feature-state
+function enklabeakNabarmendu() {
+  const [h, , b] = opakutasunak();
+  if (estiloaPrest && map.getLayer("enklabeak-fill"))
+    map.setPaintProperty("enklabeak-fill", "fill-opacity", ["case", ["==", ["get", "zid"], state.hautatua || ""], h, b]);
+}
 // ---- resaltado y selección con feature-state: toca una feature, no la capa ----
 let hov = null, sel = null;
 const capasFill = Object.keys(GEO).map(k => k + "-fill");
@@ -1210,6 +1352,10 @@ function pintarIzenak() {
   else if (nivel === "eremua") (IZENAK.eremuak || []).forEach(([n, lon, lat]) => { if (!zz || zz.has(n)) poner(eremuIzena(n), lon, lat, "lur", 10.5, 3.2); });
   else if (nivel === "territorio") IZENAK.lurraldeak.forEach(([n, lon, lat]) => { if (!zz || zz.has(LUR_ZONA[n])) poner(lurIzena(n), lon, lat, "lur", 10.5, 3.2); });
   else if (nivel === "eskualdea") IZENAK.eskualdeak.forEach(([n, lon, lat]) => poner(n, lon, lat, "esk", 9.5, 1.5));
+  else if ((IZENAK.mailak || {})[nivel]) {  // cuencas, vertientes, áreas funcionales: solo en los ámbitos que tienen elección
+    const ez = zonak(state.hauteskundea);
+    IZENAK.mailak[nivel].forEach(([n, lon, lat, e]) => { if (!e || ez.has(e)) poner(n, lon, lat, "esk", 9.5, 1.5); });
+  }
   else for (const [i, n, lon, lat, pob] of IZENAK.herriak) {  // ya vienen ordenados por población
     if (ENKLABEAK.includes(i) && !enklabeakDaude()) continue;  // enclaves: solo en las municipales y las europeas
     if (zz && !zz.has(idZona(i))) continue;
@@ -1229,6 +1375,9 @@ map.on("click", (e) => { if (!map.queryRenderedFeatures(e.point, { layers: capas
 function hautatu(id, src, gero = false) {
   markatu(sel, "sel", false); sel = null; state.hautatua = id;
   if (id) { sel = { source: src || mailaAktiboa(), id }; markatu(sel, "sel", true); }
+  enklabeakNabarmendu();
+  const l = mailaAktiboa();  // zonas sociodemográficas: las rayas de las no elegidas
+  if (((INDEX.mailaTaldeak || {}).soziodemografikoak || []).includes(l)) { sucio.add(l); garbitu(l); if (estiloaPrest) enklabeakEzarri(); }
   if (gero) arnasa().then(() => { if (state.hautatua === id) margotu(); }); else margotu();
 }
 map.on("moveend", () => urlaIdatzi());
@@ -1380,10 +1529,10 @@ function xehetasuna(id) {
     tabla = r.c.map(c => `<div class="row"><span class="nm"><i class="sq" style="background:${FAM[c[1]] || FAM.LOCAL}"></i>${short(c[0])}</span><span class="val">${fmt(c[2])} · ${pct(c[3])} ${dfmt(delta(id, c))}${!agg && !esSec && mota(state.hauteskundea) === "municipales" ? ` · ${c[4]} z.` : ""}</span></div><div class="bar"><i style="width:${Math.min(100, c[3] || 0)}%;background:${FAM[c[1]] || FAM.LOCAL}"></i></div>`).join("");
   }
   return `<div class="hdr"><div><h2>${titulo}</h2><div class="meta">${sub}</div></div>${folioBotoia()}${cierre}</div>
-    <div class="kpis">${partKpi(r, pr0)}<div class="kpi"><div class="v">${fmt(r.censo)}</div><div class="k">${T.errolda}</div></div><div class="kpi"><div class="v">${pct(r.m)}</div><div class="k">${T.aldea12}</div></div></div>
+    ${agg ? tarteAzalpena(id) : ""}<div class="kpis">${partKpi(r, pr0)}<div class="kpi"><div class="v">${fmt(r.censo)}</div><div class="k">${T.errolda}</div></div><div class="kpi"><div class="v">${pct(r.m)}</div><div class="k">${T.aldea12}</div></div></div>
     ${(r.m != null && r.m <= 10) || r.la ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${r.m != null && r.m <= 10 ? `<span class="badge">${T.lehian}</span>` : ""}${r.la ? `<span class="badge">${T.zerrendaIrekiak}</span>` : ""}</div>` : ""}
     <div class="rule"></div>${tabla}${ipaBarrutiak(id)}
-    ${agg ? `<p class="hint">${T.aggOharra}</p>${ceraZatia(mailaAktiboa(), id, r)}` : ""}`;
+    ${agg ? `<p class="hint">${String(id).startsWith("Euskal Herria|") && state.mapa === "udal" ? T.aggOharraEH : T.aggOharra}</p>${ceraZatia(mailaAktiboa(), id, r)}` : ""}`;
 }
 function ogiApurrak() {
   const partes = [["Euskal Herria", () => { state.maila = "auto"; $("#level").value = "auto"; ezarriMaila(); map.fitBounds(MAPA.ehMugak, { padding: encuadre(), duration: 600 }); hautatu(null); }]];
@@ -1429,7 +1578,77 @@ async function joan(level, id) {
   hautatu(id, level);
   if (f) map.fitBounds(bbox(f), { padding: encuadre(), maxZoom: 12.5, duration: 700 });
 }
-function margotu() { if (typeof izenakBerritu === "function") izenakBerritu(); ufSelektorea(); urlaIdatzi(); $("#body").innerHTML = state.fitxa === "eserlekuak" ? eserlekuakOrria() : state.fitxa === "bilakaera" ? bilakaeraOrria() : state.hautatua ? xehetasuna(state.hautatua) : laburpena(); const c = $("#closebtn"); if (c) c.addEventListener("click", () => hautatu(null));
+// zonas por tramos (renta, estudios): qué mide el nivel y el tramo de la zona («Errenta apala» → «…: < 23.000 €»)
+function tarteAzalpena(id) {
+  const l = mailaAktiboa(), izena = String(id).split("|")[1], t = ((INDEX.eremuTarteak || {})[l] || {})[izena];
+  if (!String(id).startsWith("Euskal Herria|") || !t) return "";
+  const u = (v) => `${fmt(v)}\u00a0%`, [lo, hi] = t;  // sin partir: «35 % – 45 %»
+  const tartea = lo == null ? `<\u00a0${u(hi)}` : hi == null ? `≥\u00a0${u(lo)}` : `${u(lo)}\u00a0–\u00a0${u(hi)}`;
+  // renta: en % de la mediana de referencia de Euskal Herria, y lo que es en euros
+  const erref = INDEX.errentaErreferentzia, euro = (v) => `${fmt(Math.round(erref * v / 100 / 10) * 10)}\u00a0€`;
+  const euroz = l === "errenta_maila" && erref ? ` (${lo == null ? `<\u00a0${euro(hi)}` : hi == null ? `≥\u00a0${euro(lo)}` : `${euro(lo)}\u00a0–\u00a0${euro(hi)}`})` : "";
+  const erreferentzia = l === "errenta_maila" && erref ? ` ${T.erreferentzia(`${fmt(erref)}\u00a0€`)}` : "";
+  return `<p class="hint">${esc((T.tarteAzalpena || {})[l] || "")}: <b>${tartea}</b>${euroz}.${erreferentzia}</p>`;
+}
+// ---- «Deskribapena»: qué es una zona de toda Euskal Herria y qué municipios la forman (data/eremuak.json) ----
+let EREMU_DATUAK = null, eremuPromesa = null;  // los datos, cuando ya han llegado; la petición, una sola vez
+const eremuDatuak = () => (EREMU_DATUAK ? Promise.resolve(EREMU_DATUAK)
+  : (eremuPromesa = eremuPromesa || load("data/eremuak.json").then((d) => (EREMU_DATUAK = d)).catch((e) => { eremuPromesa = null; throw e; })));
+const EREMU_BALIOA = { euskara_eremua: (v) => pct(v), udal_tamaina: (v) => fmt(v), ikasketa_maila: (v) => pct(v),
+  errenta_maila: (v) => `${fmt(v)}\u00a0€ · ${fmt(Math.round(100 * v / (INDEX.errentaErreferentzia || v)))}\u00a0%`,  // y su % de la mediana de referencia
+  ibai_arroa: (v) => `${T.zatia} · ${pct(v)}` };  // cuencas: solo los municipios partidos, con el % de su censo en esta
+const HERRIALDE_ORDENA = ["Araba", "Bizkaia", "Gipuzkoa", "Nafarroa", "Lapurdi", "Behe Nafarroa", "Zuberoa"];
+// Los municipios de la zona por herrialdes (los enclaves, al final), cada uno con su dato: [[herrialde, [[ine, izena, balioa]]]]
+function zonarenUdalerriak(D, l, izena) {
+  const bal = ((D.zatiak || {})[l] || {})[izena] || (D.balioak || {})[l] || {}, taldeak = new Map();
+  for (const i of ((D.kideak || {})[l] || {})[izena] || []) {
+    const m = MUNIS[i]; if (!m) continue;
+    if (!taldeak.has(m.t)) taldeak.set(m.t, []);
+    taldeak.get(m.t).push([i, m.n, bal[i]]);
+  }
+  const ordena = (t) => { const n = HERRIALDE_ORDENA.indexOf(t); return n < 0 ? 99 : n; };
+  return [...taldeak].sort((a, b) => ordena(a[0]) - ordena(b[0]))
+    .map(([t, us]) => [t, us.sort((a, b) => a[1].localeCompare(b[1], LOKALEA))]);
+}
+function deskribapenaOrria() {
+  const id = String(state.hautatua || ""), l = mailaAktiboa(), izena = id.split("|")[1];
+  if (!ehZonaHautatua()) return laburpena();
+  if (!EREMU_DATUAK) {
+    eremuDatuak().then(() => { if (state.fitxa === "deskribapena") margotu(); }).catch(() => {});
+    return `<p class="hint">${T.kargatzen}</p>`;
+  }
+  const taldeak = zonarenUdalerriak(EREMU_DATUAK, l, izena), n = taldeak.reduce((a, [, us]) => a + us.length, 0);
+  const f = EREMU_BALIOA[l], balioIzena = (T.balioIzena || {})[l];
+  const zerrenda = taldeak.map(([t, us]) => `<div class="lbl">${esc(lurIzena(t))} · ${us.length}</div>` + us.map(([i, iz, v]) =>
+    `<div class="row"><span class="nm"><button type="button" class="lotura" data-muni="${esc(i)}">${esc(iz)}</button></span>${f && v != null ? `<span class="val">${f(v)}</span>` : ""}</div>`).join("")).join("");
+  return `<div class="hdr"><div><h2>${esc(izena)}</h2><div class="meta">${esc(T.mailak[l] || LEVELS[l] || l)} · ${n} ${T.udalerri}</div></div>${folioBotoia()}<button class="close" aria-label="${T.itxi}" id="closebtn">×</button></div>
+    ${tarteAzalpena(id)}<p class="hint">${esc((T.mailaDesk || {})[l] || "")}</p>
+    <div class="rule"></div><div class="lbl">${T.desk.udalerriak} · ${n}${balioIzena ? ` · ${esc(balioIzena)}` : ""}</div>
+    <p class="hint">${T.desk.oharra}</p>${zerrenda}`;
+}
+// un municipio de la lista: a él, en el mapa y en el panel (sus resultados)
+$("#body").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-muni]"); if (!b) return;
+  state.fitxa = "emaitzak"; joan("muni", b.dataset.muni);
+});
+// ---- leyenda de las zonas sociodemográficas (tamaño, estudios, renta), bajo el selector de nivel: cada zona con su color
+// (quién gana en ella) y su trama (la que lleva en el mapa cuando hay otra elegida); pulsarla la elige ----
+function legendaMargotu() {
+  const box = $("#eremulegenda"); if (!box) return;
+  const l = mailaAktiboa(), ordena = ((INDEX.mailaTaldeak || {}).soziodemografikoak || []).includes(l) ? (INDEX.eremuOrdena || {})[l] || [] : [];
+  const daude = new Set((GEO[l] || { features: [] }).features.map(f => f.properties.name));
+  const zonak = ordena.filter(n => daude.has(n));
+  box.hidden = !zonak.length;
+  if (!zonak.length) { box.innerHTML = ""; return; }
+  box.setAttribute("aria-label", T.mailak[l] || LEVELS[l] || l);
+  box.innerHTML = zonak.map(n => { const id = `Euskal Herria|${n}`, bai = state.hautatua === id;
+    return `<button type="button" class="zlg" data-zona="${esc(id)}" aria-pressed="${bai}"><i class="sw" data-z="${zeharraZenb(l, n)}" style="--k:${color(l, id)}"></i><span>${esc(n)}</span></button>`; }).join("");
+}
+$("#eremulegenda").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-zona]"); if (!b) return;
+  hautatu(state.hautatua === b.dataset.zona ? null : b.dataset.zona, mailaAktiboa());
+});
+function margotu() { if (typeof izenakBerritu === "function") izenakBerritu(); ufSelektorea(); fitxakEguneratu(); legendaMargotu(); urlaIdatzi(); $("#body").innerHTML = state.fitxa === "eserlekuak" ? eserlekuakOrria() : state.fitxa === "deskribapena" ? deskribapenaOrria() : state.fitxa === "bilakaera" ? bilakaeraOrria() : state.hautatua ? xehetasuna(state.hautatua) : laburpena(); const c = $("#closebtn"); if (c) c.addEventListener("click", () => hautatu(null));
   const mu = $("#munira"); if (mu) mu.addEventListener("click", () => joan("muni", String(state.hautatua).slice(0, 5))); ogiApurrak(); }
 // ---- controles ----
 // Desplegable de convocatorias de la categoría, agrupadas por zona (las más recientes primero)
@@ -1713,7 +1932,17 @@ document.querySelectorAll(".mode[data-mode]").forEach(b => b.addEventListener("c
   await prestatu(); zikindu(); ezarriMaila(); hautatzaileakMargotu(); margotu();
 }));
 const levelSel = $("#level");
-for (const k in LEVELS) { const o = document.createElement("option"); o.value = k; o.textContent = T.mailak[k] || LEVELS[k]; levelSel.appendChild(o); }
+{  // los niveles; los de los adierazle geográficos y sociodemográficos, aparte, cada grupo con su título
+  const taldeak = INDEX.mailaTaldeak || {}, taldekoak = new Set(Object.values(taldeak).flat());
+  const aukera = (k) => { const o = document.createElement("option"); o.value = k; o.textContent = T.mailak[k] || LEVELS[k]; return o; };
+  for (const k in LEVELS) if (!taldekoak.has(k)) levelSel.appendChild(aukera(k));
+  for (const [t, ks] of Object.entries(taldeak)) {
+    const g = document.createElement("optgroup"); g.label = (T.mailaTaldeak || {})[t] || t;
+    for (const k of ks) if (k in LEVELS) g.appendChild(aukera(k));
+    levelSel.appendChild(g);
+  }
+}
+levelSel.value = state.maila;  // puede venir del enlace (e=)
 levelSel.addEventListener("change", async () => { state.maila = levelSel.value; if (state.maila === "sec") await sekzioakKargatu(); else await mailaKargatu(state.maila); hautatu(null); ezarriMaila(); margotu(); });
 map.on("zoomend", async () => {
   if (state.maila !== "auto") return;
@@ -1728,7 +1957,8 @@ ortoKreditua();
 function sateliteaEzarri() {
   for (const l of ["sat", "orto"]) map.setLayoutProperty(l, "visibility", state.satelitea ? "visible" : "none");
   ortoKreditua();
-  for (const k in GEO) map.setPaintProperty(k + "-fill", "fill-opacity", ["case", ["boolean", ["feature-state", "hover"], false], .9, state.satelitea ? .62 : .9]);
+  for (const k in GEO) map.setPaintProperty(k + "-fill", "fill-opacity", betegarria());
+  enklabeakNabarmendu();
 }
 $("#basemap").addEventListener("click", () => { state.satelitea = !state.satelitea; $("#basemap").setAttribute("aria-pressed", state.satelitea);
   if (estiloaPrest) sateliteaEzarri(); else map.once("style.load", sateliteaEzarri);  // ver ezarriMaila (03-mapa.js)
@@ -1768,11 +1998,13 @@ function mapaKoloreakSoilik() {
   map.setPaintProperty("muga-esk", "line-color", MAPA_K.mugaEsk);
   map.setPaintProperty("muga-lur", "line-color", MAPA_K.mugaLur);
   for (const k in GEO) {
+    map.setPaintProperty(k + "-halo", "line-color", MAPA_K.halo);
     map.setPaintProperty(k + "-line", "line-color",
       ["case", ["boolean", ["feature-state", "sel"], false], MAPA_K.nabarmen,
                ["boolean", ["feature-state", "hover"], false], MAPA_K.nabarmen, MAPA_K.muga]);
   }
   if (map.hasImage("marra")) map.removeImage("marra");  // se vuelve a crear con el color nuevo
+  for (let i = 0; i < ZEHARRAK.length; i++) if (map.hasImage(`zeharra-${i}`)) map.removeImage(`zeharra-${i}`);
 }
 function temaIdatzi(t) {
   try { localStorage.setItem("tema", t); } catch (e) { /* modo privado: solo esta sesión */ }
@@ -1854,7 +2086,7 @@ document.addEventListener("keydown", (e) => {
   if (k === "s") { $("#basemap").click(); return; }
   if (k === "i") { $("#tema").click(); return; }
   if (k === "p") { play(); return; }
-  if (k === "k") fitxaAldatu(state.fitxa === "eserlekuak" ? "emaitzak" : "eserlekuak");
+  if (k === "k") fitxaAldatu(state.fitxa === bigarrenFitxa() ? "emaitzak" : bigarrenFitxa());
 });
 
 // ---- Móvil: la hoja de resultados se despliega tocando el asa o arrastrando el asa / las pestañas ----
@@ -2024,7 +2256,18 @@ function eserlekuakOrria() {
   return `<div class="hdr"><div><h2>${T.eserlekuak}</h2><div class="meta">${non ? non + " · " : ""}${izena(k)}${osag().izena ? ` + ${osag().izena}` : ""}</div></div></div>${html}${oharrak.map(o => `<p class="hint">${o}</p>`).join("")}` +
     (!html ? `<p class="hint">${h.t || h.zona ? T.eserlekurikEzHemen : T.eserlekurikEz}</p>` : "");
 }
-// Pestañas del panel
+// Pestañas del panel. En una zona de toda Euskal Herria (euskara, adierazleak) no hay escaños que contar: en su sitio,
+// «Deskribapena» (qué es la zona y qué municipios la forman)
+function ehZonaHautatua() { return String(state.hautatua || "").startsWith("Euskal Herria|"); }
+function bigarrenFitxa() { return ehZonaHautatua() ? "deskribapena" : "eserlekuak"; }
+function fitxakEguneratu() {
+  const bigarrena = bigarrenFitxa();
+  if (["eserlekuak", "deskribapena"].includes(state.fitxa)) state.fitxa = bigarrena;
+  document.querySelectorAll("#hudfitxak [role=tab]").forEach((b) => {
+    if (["eserlekuak", "deskribapena"].includes(b.dataset.fitxa)) b.hidden = b.dataset.fitxa !== bigarrena;
+    b.setAttribute("aria-selected", b.dataset.fitxa === state.fitxa);
+  });
+}
 function fitxaAldatu(f) {
   state.fitxa = f;
   document.querySelectorAll("#hudfitxak [role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.fitxa === f));
@@ -2035,7 +2278,8 @@ document.querySelectorAll("#hudfitxak [role=tab]").forEach(b => { b.setAttribute
 // Dos páginas con lo que la web sabe de la zona elegida: quién es, la última elección de cada mapa y en qué se
 // aparta de lo que la rodea; y cómo ha cambiado desde 2011 y de qué está hecha, con un mapa de sus piezas un
 // escalón por debajo (Euskal Herria → herrialdes, Gipuzkoa → eskualdeak, Goierri → udalerriak, Donostia →
-// sekzioak), cada una del color de quien gana en ella. Las cifras son las que ya publica la web: se leen de
+// sekzioak), cada una del color de quien gana en ella. En una zona de toda Euskal Herria (euskara, adierazleak), además,
+// qué es y todos sus municipios (las páginas que hagan falta). Las cifras son las que ya publica la web: se leen de
 // data/ como las lee el panel, no se recalculan.
 // El folio va en tema claro (es el que se imprime) y con las letras del sitio.
 // jsPDF y las letras se cargan solo al pulsar: son 530 kB que no hacen falta para ver el mapa.
@@ -2106,10 +2350,13 @@ function folioOsagaiak(z, kat) {
   }
   return out;
 }
-// Los municipios de la zona. La web solo publica la pertenencia de los herrialdes y las comarcas (index.json):
-// en los demás niveles agregados (barrutis, barruti judizialak…) no se puede saber, y el folio lo dice.
+// Los municipios de la zona. La web publica la pertenencia de los herrialdes y las comarcas (index.json) y la de las zonas
+// de toda Euskal Herria (data/eremuak.json): en los demás niveles agregados (barrutis, barruti judizialak…) no se puede
+// saber, y el folio lo dice.
+const folioEhZona = (z) => String(z.id).startsWith("Euskal Herria|");
 function folioIneak(z) {
   if (z.maila === "muni") return new Set([z.id]);
+  if (folioEhZona(z)) return EREMU_DATUAK && EREMU_DATUAK.kideak ? new Set(((EREMU_DATUAK.kideak[z.maila] || {})[z.raw]) || []) : null;
   if (z.maila === "eh") return new Set(Object.keys(MUNIS));
   const bal = Object.entries(MUNIS);
   if (z.maila === "territorio") return new Set(bal.filter(([, m]) => m.t === z.raw).map(([i]) => i));
@@ -2141,7 +2388,7 @@ function folioSekzioak(z, k) {
 function folioBilakaera(z, kat, bil) {
   if (!bil) return [];
   const H = bil.hk ? bil.hk[kat] || {} : Object.fromEntries(Object.entries(bil.h || {}).filter(([k]) => INDEX.kategoriak[kat].includes(k)));
-  return Object.keys(H).sort((a, b) => dataZ(a) - dataZ(b)).map((k) => ({ k, e: H[k] }));
+  return Object.keys(H).filter((k) => bilSerian(kat, k)).sort((a, b) => dataZ(a) - dataZ(b)).map((k) => ({ k, e: H[k] }));  // como «Bilakaera»
 }
 const folioPct = (e, f) => { const r = e[3].find((x) => x[0] === f); return r ? r[1] : null; };
 // Puntos de más o de menos que su herrialde, su ámbito y Euskal Herria, familia a familia
@@ -2181,6 +2428,7 @@ async function folioDatuak(z) {
     GEO.muni.features.length ? null : load("geo/udalerriak.geojson").then((g) => { GEO.muni = g; }).catch(() => {}),
   ]);
   if (z.maila === "muni") await Promise.all([est, ...folioZatiak(est)].map(sekzioDatuak));
+  if (folioEhZona(z)) await eremuDatuak().catch(() => null);
   const muniGeo = GEO.muni.features.length ? GEO.muni : null;
   const d = bil && z.maila !== "muni" ? bil[z.id] || null : bil;
   return { bil: d, sekGeo, muniGeo };
@@ -2364,7 +2612,7 @@ function foHauteskundea(doc, z, kat, y) {
     foTxipa(doc, x0 + (i % 3) * zut, y + 12.5 + Math.floor(i / 3) * 4.4, c[1], `${izen_} ${foPct(c[3])}`, zut);
   }
   let azkena = y + 12.5 + (Math.floor((kop - 1) / 3) + 1) * 4.4;
-  if (r.esc) {
+  if (r.esc && !folioEhZona(z)) {  // (en una zona de toda Euskal Herria no hay escaños que contar)
     // en un municipio, los concejales de cada candidatura; en una zona agregada, solo se publica el total
     const eser = r.c.filter((c) => c.length > 4 && c[4]);
     const testua = eser.length ? `${T.folio.zinegotziak}: ` + eser.map((c) => `${foLabur(c[1], kat)} ${c[4]}`).join(" · ")
@@ -2387,14 +2635,19 @@ function foHauteskundea(doc, z, kat, y) {
 }
 
 // En qué se aparta de su herrialde, su ámbito y Euskal Herria: puntos arriba o abajo, familia a familia
+// lo más abajo que puede llegar el contenido de una página: encima del pie (foOina)
+const FO_OINA_GOIA = FO_H - FO_ERTZA - 10;
+const FO_ALDE_LERRO = 4.7, FO_ALDE_GOIBURUA = 5.5;
 function foAldeak(doc, z, kat, y) {
   const a = folioAldeak(z, kat); if (!a) return y;
+  // las familias que caben antes del pie (como mucho siete)
+  const kop = Math.max(0, Math.min(7, a.fam.length, Math.floor((FO_OINA_GOIA - y - FO_ALDE_GOIBURUA) / FO_ALDE_LERRO)));
   const wIzen = 56, wPct = 18, wZut = (FO_ZAB - wIzen - wPct) / a.ref.length;
   foT(doc, FO_ERTZA, y, foMoztu(doc, izena(folioBizirik(kat)), wIzen, "Saira", 7.5), "Saira", 7.5, FO_ILUN, wIzen);
   foT(doc, FO_ERTZA + wIzen, y, T.folio.hemen, "Saira", 7, FO_ILUN, wPct, "R");
   a.ref.forEach((ref, i) => foT(doc, FO_ERTZA + wIzen + wPct + i * wZut, y, foMoztu(doc, ref.etiketa, wZut - 4, "Saira", 7), "Saira", 7, FO_ILUN, wZut - 4, "C"));
-  y += 5.5;
-  for (const fam of a.fam.slice(0, 7)) {
+  y += FO_ALDE_GOIBURUA;
+  for (const fam of a.fam.slice(0, kop)) {
     foTxipa(doc, FO_ERTZA, y, fam, foLabur(fam, kat), wIzen, 8);
     foT(doc, FO_ERTZA + wIzen, y, foPct(a.nirea[fam]), "MonoM", 8, FO_TINTA, wPct, "R");
     a.ref.forEach((ref, i) => {
@@ -2406,7 +2659,7 @@ function foAldeak(doc, z, kat, y) {
       const zab = Math.min(Math.abs(v), 15) / 15 * (wZut - 21) / 2;
       foBete(doc, v > 0 ? erdia : erdia - zab, y + 0.8, zab, 2.2, v > 0 ? FO_GORA : FO_BEHERA);
     });
-    y += 4.7;
+    y += FO_ALDE_LERRO;
   }
   return y + 2;
 }
@@ -2419,6 +2672,7 @@ function foGrafikoa(doc, z, kat, x, y, w, h, D) {
   const azk = bil.at(-1).e;
   const fam = [...new Set(bil.flatMap((b) => b.e[3].map((p) => p[0])))]
     .sort((a, b) => (folioPct(azk, b) ?? -1) - (folioPct(azk, a) ?? -1)).slice(0, 5);
+  for (const f of BIL_BETI) if (!fam.includes(f) && bil.some((b) => folioPct(b.e, f))) fam.push(f);  // como «Bilakaera»
   const gx = x + 7, gy = y + 6, gw = w - 7, gh = h - 20;
   const gehienez = Math.max(...bil.flatMap((b) => fam.map((f) => folioPct(b.e, f) || 0)));
   const goia = Math.max(10, Math.min(70, 10 * (Math.floor(gehienez / 10) + 1)));
@@ -2531,13 +2785,66 @@ function foZatikaBlokea(doc, z, kat, y, D) {
   return Math.max(yy, y + (geoak.length ? h + 5 : 0)) + 2;
 }
 
+// Zona de toda Euskal Herria: qué es (el texto de «Deskribapena») y todos sus municipios, por herrialdes, en columnas que
+// siguen en otra página si no caben. Primero se reparte (para saber cuántas páginas tiene el folio) y luego se dibuja.
+const FO_DESK_ZUT = 4, FO_DESK_LERRO = 3.6, FO_DESK_BEHEA = FO_H - FO_ERTZA - 12;
+const foTestua = (s) => String(s).replace(/[\u00a0\u202f]/g, " ");  // las letras del folio no tienen el espacio fino
+function folioDeskribapena(doc, z) {
+  const taldeak = zonarenUdalerriak(EREMU_DATUAK || {}, z.maila, z.raw);
+  if (!taldeak.length) return null;
+  doc.setFont("Saira", "normal"); doc.setFontSize(8.5);
+  const testua = doc.splitTextToSize(foTestua((T.mailaDesk || {})[z.maila] || ""), FO_ZAB - 2 * FO_C);
+  const f = EREMU_BALIOA[z.maila], n = taldeak.reduce((a, [, us]) => a + us.length, 0);
+  const errenkadak = taldeak.flatMap(([t, us]) => [{ lur: true, izena: `${lurIzena(t)} · ${us.length}` },
+    ...us.map(([, iz, v]) => ({ izena: iz, balioa: f && v != null ? foTestua(f(v)) : "" }))]);
+  // en columnas: la primera página empieza debajo del texto; un herrialde no se queda solo al pie de una columna
+  const goia1 = FO_ERTZA + 18 + 7.5 + testua.length * 4 + 9, goiaN = FO_ERTZA + 18 + 7.5;
+  const orriak = [[[]]];
+  let y = goia1;
+  errenkadak.forEach((e, i) => {
+    const lekua = (k) => y + k * FO_DESK_LERRO <= FO_DESK_BEHEA;
+    if (!lekua(1) || (e.lur && !lekua(2) && i < errenkadak.length - 1)) {
+      const orria = orriak.at(-1);
+      if (orria.length < FO_DESK_ZUT) orria.push([]); else orriak.push([[]]);
+      y = orriak.length === 1 ? goia1 : goiaN;
+    }
+    orriak.at(-1).at(-1).push(e);
+    y += FO_DESK_LERRO;
+  });
+  return { testua, orriak, n };
+}
+function foDeskribapena(doc, z, desk, orria, guztira) {
+  desk.orriak.forEach((zutabeak, p) => {
+    if (p) { foOina(doc, z); doc.addPage(); }
+    let y = foAtala(doc, foGoiburua(doc, z, orria + p, guztira), p ? `${T.deskribapena} (${p + 1})` : T.deskribapena);
+    if (!p) {
+      desk.testua.forEach((lerroa) => { foT(doc, FO_ERTZA, y, lerroa, "Saira", 8.5, FO_TINTA); y += 4; });
+      y += 2;
+      const balioIzena = (T.balioIzena || {})[z.maila];
+      foT(doc, FO_ERTZA, y, `${T.desk.udalerriak} · ${desk.n}${balioIzena ? ` · ${balioIzena}` : ""}`.toUpperCase(), "SairaM", 7.5, FO_ILUN);
+      y += 7;
+    }
+    const zutW = (FO_ZAB - (FO_DESK_ZUT - 1) * 4) / FO_DESK_ZUT;
+    zutabeak.forEach((errenkadak, c) => {
+      const x = FO_ERTZA + c * (zutW + 4);
+      errenkadak.forEach((e, i) => {
+        const yy = y + i * FO_DESK_LERRO;
+        if (e.lur) { foT(doc, x, yy, foMoztu(doc, e.izena.toUpperCase(), zutW, "SairaB", 6.8), "SairaB", 6.8, FO_URREA, zutW); return; }
+        const wBal = e.balioa ? 15 : 0;
+        foT(doc, x, yy, foMoztu(doc, e.izena, zutW - wBal - 1, "Saira", 6.8), "Saira", 6.8, FO_TINTA, zutW - wBal);
+        if (e.balioa) foT(doc, x + zutW - wBal, yy, e.balioa, "Mono", 6.2, FO_LAUSO, wBal, "R");
+      });
+    });
+  });
+}
+
 function foOina(doc, z) {  // pie: de dónde salen los datos y dónde está esta misma vista en la web
   const y = FO_H - FO_ERTZA - 8;
   foMarra(doc, FO_ERTZA, y, FO_W - FO_ERTZA, y);
   foT(doc, FO_ERTZA, y + 1.8, T.folio.iturriak, "Saira", 7, FO_ILUN);
   foT(doc, FO_ERTZA, y + 5.4, foMoztu(doc, folioLotura(z), FO_ZAB, "Mono", 6.5), "Mono", 6.5, FO_LAUSO);
 }
-const folioLotura = (z) => `${BASE.replace(/\/$/, "")}/#k=estatu&y=${folioBizirik("estatu")}${z.maila === "eh" ? "" : `&s=${z.id}`}${HIZK !== "eu" ? `&l=${HIZK}` : ""}`;
+const folioLotura = (z) => `${BASE.replace(/\/$/, "")}/#k=estatu&y=${folioBizirik("estatu")}${folioEhZona(z) ? `&e=${z.maila}` : ""}${z.maila === "eh" ? "" : `&s=${z.id}`}${HIZK !== "eu" ? `&l=${HIZK}` : ""}`;
 
 // ---- el folio ----
 async function folioa() {
@@ -2546,12 +2853,14 @@ async function folioa() {
   const doc = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });  // comprimido: el folio baja de 200 kB a unas decenas
   for (const [izen, b64] of Object.entries(letrak)) { doc.addFileToVFS(`${izen}.ttf`, b64); doc.addFont(`${izen}.ttf`, izen, "normal"); }
   doc.setProperties({ title: `${z.izena} · ${T.folio.izenburua}`, creator: T.folio.izenburua });
+  const desk = folioEhZona(z) ? folioDeskribapena(doc, z) : null, guztira = 2 + (desk ? desk.orriak.length : 0);
 
   // 1. quién es, la última de cada mapa y en qué se aparta de lo que la rodea
-  let y = foKpiak(doc, z, foGoiburua(doc, z, 1, 2), D);
+  let y = foKpiak(doc, z, foGoiburua(doc, z, 1, guztira), D);
   y = foAtala(doc, y, T.folio.azkenHauteskundeak);
   for (const kat of KATS) y = foHauteskundea(doc, z, kat, y);
-  if (folioAldeak(z, "estatu")) {  // Euskal Herria no se compara con nada: no hay sección
+  // Euskal Herria no se compara con nada: no hay sección; tampoco si no caben al menos dos familias encima del pie
+  if (folioAldeak(z, "estatu") && y + 1 + 7.5 + FO_ALDE_GOIBURUA + 2 * FO_ALDE_LERRO <= FO_OINA_GOIA) {
     y = foAtala(doc, y + 1, T.folio.nonDagoAldea);
     foAldeak(doc, z, "estatu", y);
   }
@@ -2559,7 +2868,7 @@ async function folioa() {
 
   // 2. cómo ha cambiado y de qué está hecha
   doc.addPage();
-  y = foAtala(doc, foGoiburua(doc, z, 2, 2), T.folio.bilakaera2011);
+  y = foAtala(doc, foGoiburua(doc, z, 2, guztira), T.folio.bilakaera2011);
   const zutW = (FO_ZAB - 10) / 2;
   KATS.forEach((kat, i) => foGrafikoa(doc, z, kat, FO_ERTZA + (i % 2) * (zutW + 10), y + Math.floor(i / 2) * 42, zutW, 38, D));
   if (KATS.length % 2) foAldaketa(doc, z, "estatu", FO_ERTZA + zutW + 10, y + Math.floor(KATS.length / 2) * 42, zutW, 38, D);
@@ -2573,6 +2882,9 @@ async function folioa() {
     y = foAtala(doc, y, T.folio.zatika); foZatikaBlokea(doc, z, "estatu", y, D);
   }
   foOina(doc, z);
+
+  // 3. (zonas de toda Euskal Herria) qué es y qué municipios la forman
+  if (desk) { doc.addPage(); foDeskribapena(doc, z, desk, 3, guztira); foOina(doc, z); }
 
   doc.save(`${T.folio.fitxategia}_${folioSlug(z.izena)}.pdf`);
   return z;
@@ -2606,6 +2918,13 @@ const BILAKAERA = {};  // fichero → datos (o null si no hay)
 let bilKat = null;     // tipo elegido en la ficha; null = el del mapa
 let bilMota = null;    // dentro del tipo, la elección (p. ej. legislativas o presidenciales en Iparralde)
 const BIL_GUTXIENEZ = 4, BIL_LERRO_MAX = 7;  // una familia sale en el gráfico si llega al 4 % alguna vez; como mucho 7
+// bloques que salen siempre que estén, aunque no lleguen al 4 %: EH Bai con las izquierdas (legislativas de 2024, en el Nouveau
+// Front Populaire), que es un bloque propio y no el de EH Bai de siempre
+const BIL_BETI = ["EH Bai + Ezkerrak"];
+// En «Estatua», una sola serie: las elecciones a los parlamentos de los estados, generales de Hegoalde y legislativas de
+// Iparralde por orden (en el total y las zonas de toda Euskal Herria, cada una con la última de la otra zona, como la línea
+// de tiempo); sin las presidenciales (no son de un parlamento) y sin elegir entre tipos
+const bilSerian = (kat, k) => kat !== "estatu" || mota(k) !== "presidenciales";
 
 // Lo que enseña la ficha: el municipio de lo seleccionado (un municipio o una de sus secciones / bulegos), la zona del
 // nivel del mapa (Bizkaia, Busturialdea…) o, sin nada elegido, el total. {fitx, gakoa (zona dentro del fichero), maila}
@@ -2672,9 +2991,10 @@ function bilakaeraOrria() {
   const katak = KATS.filter(t => INDEX.kategoriak[t].some(k => hOf(t)[k]));
   if (!katak.length) return buru + `<p class="hint">${T.daturikEz}</p>`;
   const kat = katak.includes(bilKat || state.mapa) ? (bilKat || state.mapa) : katak[0], H = hOf(kat);
-  let ks = INDEX.kategoriak[kat].filter(k => H[k]).sort((a, b) => dataZ(a) - dataZ(b));
-  // Varias elecciones en el mismo tipo (Iparralde: legislativas y presidenciales…): una línea por elección, no mezcladas
-  const motak = [...new Set(ks.map(mota))];
+  let ks = INDEX.kategoriak[kat].filter(k => H[k] && bilSerian(kat, k)).sort((a, b) => dataZ(a) - dataZ(b));
+  // Varias elecciones en el mismo tipo (Foralak: Juntas Generales y regionales…): una línea por elección, no mezcladas
+  // (en «Estatua», no: una sola serie)
+  const motak = kat === "estatu" ? [] : [...new Set(ks.map(mota))];
   const zenbat = (m) => ks.filter(k => mota(k) === m).length;
   const m = motak.includes(bilMota) ? bilMota : motak.includes(mota(state.hauteskundea)) ? mota(state.hauteskundea) : motak.slice().sort((a, b) => zenbat(b) - zenbat(a))[0];
   if (motak.length > 1) ks = ks.filter(k => mota(k) === m);
@@ -2682,8 +3002,9 @@ function bilakaeraOrria() {
   const chips = `<div class="chips bil-katak" role="group" aria-label="${T.hauteskundeMotak}">${katak.map(t => `<button type="button" class="chip" data-bilkat="${t}" aria-pressed="${t === kat}">${T.kat[t] || t}</button>`).join("")}</div>`;
   // familias del gráfico: las que llegan al 4 % alguna vez, por su máximo
   const max = {}; for (const k of ks) for (const [f, p] of H[k][3]) max[f] = Math.max(max[f] || 0, p);
-  const lerroak = Object.keys(max).filter(f => max[f] >= BIL_GUTXIENEZ).sort((a, b) => max[b] - max[a]).slice(0, BIL_LERRO_MAX)
-    .sort((a, b) => (bilPct(H[ks[ks.length - 1]], b) ?? -1) - (bilPct(H[ks[ks.length - 1]], a) ?? -1));  // leyenda: por el último resultado
+  const lerroak = Object.keys(max).filter(f => max[f] >= BIL_GUTXIENEZ).sort((a, b) => max[b] - max[a]).slice(0, BIL_LERRO_MAX);
+  for (const f of BIL_BETI) if (max[f] && !lerroak.includes(f)) lerroak.push(f);
+  lerroak.sort((a, b) => (bilPct(H[ks[ks.length - 1]], b) ?? -1) - (bilPct(H[ks[ks.length - 1]], a) ?? -1));  // leyenda: por el último resultado
   const azkena = ks[ks.length - 1], aurrekoa = ks[ks.length - 2];
   // Δ solo entre elecciones que cubren lo mismo
   const legenda = lerroak.map(f => { const v = bilPct(H[azkena], f), a = aurrekoa && bilGakoa(H[aurrekoa]) === bilGakoa(H[azkena]) ? bilPct(H[aurrekoa], f) : null;
@@ -2807,6 +3128,7 @@ await prestatu();
 // El panel y el desplegable no dependen del mapa: se pintan en cuanto están los datos, sin esperar a
 // que carguen las capas (en móvil o con mala conexión el mapa tarda más)
 // municipio o eremu seleccionado en el enlace: el panel lo enseña ya (los enclaves, solo si la elección los incluye)
+if (state.maila in LEVELS) await mailaKargatu(state.maila);  // el nivel del enlace (e=), antes de buscar en él la zona
 const S0 = ENKLABEAK.includes(String(URL0.get("s")).slice(0, 5)) && !enklabeakDaude() ? null : URL0.get("s");
 if (S0 && (NAME[S0] || erregistroa(mailaAktiboa(), S0))) state.hautatua = S0;
 hautatzaileakMargotu(); margotu();

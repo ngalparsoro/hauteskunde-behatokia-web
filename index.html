@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Euskal Herriko Hauteskunde Behatokia</title>
-<script src="tema.js?v=1388f40e33ba"></script>
+<script src="tema.js?v=b0ae8bfe0d68"></script>
 <meta name="description" content="Euskal Herriko hauteskunde-emaitzak mapa batean: Hegoaldea eta Iparraldea, udal hauteskundeetatik Europako Parlamentura, udalerrika eta sekzioka, 2011tik.">
 <link rel="canonical" href="https://hautesbehatokia.eus/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,18 +20,18 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="eu_ES">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="data/index.json?v=1388f40e33ba" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="geo/eremuak_eh.json?v=1388f40e33ba" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="geo/eremuak_eremua.json?v=1388f40e33ba" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="geo/eremuak_territorio.json?v=1388f40e33ba" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="geo/izenak.json?v=1388f40e33ba" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="geo/maskarak.json?v=1388f40e33ba" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/index.json?v=b0ae8bfe0d68" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="geo/eremuak_eh.json?v=b0ae8bfe0d68" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="geo/eremuak_eremua.json?v=b0ae8bfe0d68" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="geo/eremuak_territorio.json?v=b0ae8bfe0d68" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="geo/izenak.json?v=b0ae8bfe0d68" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="geo/maskarak.json?v=b0ae8bfe0d68" as="fetch" crossorigin="anonymous">
 <link rel="modulepreload" href="vendor/maplibre-gl.mjs">
 <link rel="modulepreload" href="vendor/maplibre-gl-shared.mjs">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "38ccd8c98963474691d8242a9b54083e"}'></script>
 </head>
 <body>
-<link rel="stylesheet" href="estiloa.css?v=1388f40e33ba">
+<link rel="stylesheet" href="estiloa.css?v=b0ae8bfe0d68">
 
 <div id="app">
   <header id="top">
@@ -79,10 +79,11 @@
       <option value="muni" data-t="mailak.muni">Udalerriak</option>
       <option value="sec" data-t="mailak.sec">Sekzio zentsalak</option>
     </select>
+    <div id="eremulegenda" class="eremu-legenda" role="group" hidden></div>
   </aside>
   <aside id="hud">
     <button id="heldulekua" class="heldulekua" aria-expanded="false" aria-controls="body" aria-label="Panela zabaldu" data-t-aria="panelaZabaldu"><span></span></button>
-    <div id="hudfitxak" role="tablist" aria-label="Panela" data-t-aria="panela"><button role="tab" data-fitxa="emaitzak" aria-selected="true" data-t="emaitzak">Emaitzak</button><button role="tab" data-fitxa="eserlekuak" aria-selected="false" data-t="eserlekuak">Eserlekuak</button><button role="tab" data-fitxa="bilakaera" aria-selected="false" data-t="bilakaera">Bilakaera</button></div>
+    <div id="hudfitxak" role="tablist" aria-label="Panela" data-t-aria="panela"><button role="tab" data-fitxa="emaitzak" aria-selected="true" data-t="emaitzak">Emaitzak</button><button role="tab" data-fitxa="eserlekuak" aria-selected="false" data-t="eserlekuak">Eserlekuak</button><button role="tab" data-fitxa="deskribapena" aria-selected="false" data-t="deskribapena" hidden>Deskribapena</button><button role="tab" data-fitxa="bilakaera" aria-selected="false" data-t="bilakaera">Bilakaera</button></div>
     <div class="body" id="body" role="tabpanel"></div>
   </aside>
   <div id="dial" aria-label="Hauteskunde motak" data-t-aria="hauteskundeMotak"></div>
@@ -115,7 +116,7 @@
   <div id="loading" data-t="kargatzen">Kargatzen…</div>
 </div>
 
-<script type="module" src="app.js?v=1388f40e33ba"></script>
+<script type="module" src="app.js?v=b0ae8bfe0d68"></script>
 
 </body>
 </html>
