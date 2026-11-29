@@ -559,7 +559,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "11951e4fce56";
+const VERSION = "1f7351310ce3";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -625,8 +625,15 @@ function mailaKargatu(l) {  // geometría de un nivel de agregación (eskualdea,
 // («eremua») y luego los herrialdes. En el modo udal/foru, y con una elección concreta de solo la CAV o solo Nafarroa (no
 // hay polígono de conjunto para ellas), el nivel más general es «eremua»
 const ehGabe = () => state.modua === "udalforal" || (bakarrikDa() && ["EAE", "Nafarroa"].includes(eremua(state.hauteskundea)));
-const autoMailak = () => !ehGabe() ? AUTO
-  : AUTO.filter(a => a[0] !== "eh").map((a, i) => i ? a : [a[0], 0, a[2]]);
+// Si ninguna de las elecciones que se ven tiene secciones (Iparralde nunca; las generales de 2026, de momento, solo por
+// municipio: sin «sekzioUrtea»), de cerca se siguen viendo los municipios: sin el nivel «sec», que pintaría cada sección
+// con el resultado de su municipio y parecería que hay datos por sección
+const sekzioakDaude = () => [...((INFO[state.hauteskundea] && INFO[state.hauteskundea].osagaiak) || [state.hauteskundea]), ...osagK()]
+  .some(x => INFO[x] && INFO[x].sekzioUrtea);
+function autoMailak() {
+  const a = !ehGabe() ? AUTO : AUTO.filter(x => x[0] !== "eh").map((x, i) => i ? x : [x[0], 0, x[2]]);
+  return sekzioakDaude() ? a : a.filter(x => x[0] !== "sec").map(x => x[0] === "muni" ? [x[0], x[1], 24] : x);
+}
 const NAME = {};
 for (const k in GEO) for (const f of GEO[k].features) { f.properties.fid = f.id; NAME[f.id] = esc(k === "eremua" ? eremuIzena(f.properties.name) : k === "territorio" ? lurIzena(f.properties.name) : f.properties.name); }
 
