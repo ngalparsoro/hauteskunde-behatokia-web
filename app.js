@@ -176,6 +176,7 @@ const TESTUAK = {
     zinegotzirikEz: "Lehen itzuliko fitxategian ez dago zinegotzien daturik (Iparraldean, bigarren itzulia behar izan zuten udalerriak, gehienbat)",
     zinegotzirikEzN: "udalerritan ez dago zinegotzien daturik lehen itzuliko fitxategian (Iparraldean, bigarren itzulia behar izan zutenak, gehienbat: Baiona, Miarritze…)",
     dhondtAzalpena: "Nafarroako Parlamentuko eserlekuak hemen kalkulatu dira, d'Hondt legearekin eta %3ko langarekin, mahaietako botoetatik; emaitza ofizialekin egiaztatuta.",
+    behinBehinekoa: "behin-behinekoa", behinBehinekoaAzalpena: "Hauteskunde-gaueko behin-behineko zenbaketa (Barne Ministerioaren emaitzen webgunea), atzerrian bizi direnen botorik (CERA) gabe: horiek eta behin betiko emaitzak hauteskunde-batzordeen zenbaketa orokorrean ematen dira.",
     eserlekuIparralde: "Iparraldean (legegileak, eskualdekoak, erregionalak, presidentzialak) bigarren itzulian erabakitzen dira eserlekuak; Behatokiak lehen itzulia bakarrik jasotzen du.",
     eserlekuEuropa: "Europako Parlamentuan Espainia eta Frantzia barruti bakarra dira: ez dago Euskal Herriko eserleku-banaketarik.",
     eserlekurikEz: "Hauteskunde honetarako ez dago eserleku-daturik.",
@@ -283,6 +284,7 @@ const TESTUAK = {
     zinegotzirikEz: "El fichero de primera vuelta no trae concejales (en Iparralde, sobre todo municipios que necesitaron segunda vuelta)",
     zinegotzirikEzN: "municipios sin datos de concejales en el fichero de primera vuelta (en Iparralde, sobre todo los que necesitaron segunda vuelta: Baiona, Miarritze…)",
     dhondtAzalpena: "Los escaños del Parlamento de Navarra se calculan aquí con la ley d'Hondt y la barrera del 3 %, a partir de los votos por mesa; comprobados con los resultados oficiales.",
+    behinBehinekoa: "provisional", behinBehinekoaAzalpena: "Escrutinio provisional de la noche electoral (web de resultados del Ministerio del Interior), sin el voto de los residentes en el extranjero (CERA): ese voto y los resultados definitivos llegan con el escrutinio general de las juntas electorales.",
     eserlekuIparralde: "En Iparralde (legislativas, departamentales, regionales, presidenciales) los escaños se deciden en segunda vuelta; el Behatokia solo recoge la primera.",
     eserlekuEuropa: "En el Parlamento Europeo España y Francia son una circunscripción única: no hay reparto de escaños de Euskal Herria.",
     eserlekurikEz: "No hay datos de escaños para esta elección.",
@@ -388,6 +390,7 @@ const TESTUAK = {
     zinegotzirikEz: "Le fichier du premier tour ne donne pas les conseillers (en Iparralde, surtout les communes qui ont eu besoin d'un second tour)",
     zinegotzirikEzN: "communes sans données de conseillers dans le fichier du premier tour (en Iparralde, surtout celles qui ont eu un second tour : Bayonne, Biarritz…)",
     dhondtAzalpena: "Les sièges du Parlement de Navarre sont calculés ici selon la méthode d'Hondt et le seuil de 3 %, à partir des voix par bureau ; vérifiés avec les résultats officiels.",
+    behinBehinekoa: "provisoire", behinBehinekoaAzalpena: "Dépouillement provisoire du soir de l'élection (site de résultats du ministère de l'Intérieur espagnol), sans le vote des résidents à l'étranger (CERA) : ce vote et les résultats définitifs arrivent avec le recensement général des commissions électorales.",
     eserlekuIparralde: "En Iparralde (législatives, départementales, régionales, présidentielle), les sièges se décident au second tour ; le Behatokia ne recueille que le premier.",
     eserlekuEuropa: "Au Parlement européen, l'Espagne et la France forment chacune une circonscription unique : il n'y a pas de répartition des sièges pour Euskal Herria.",
     eserlekurikEz: "Pas de données de sièges pour cette élection.",
@@ -493,6 +496,7 @@ const TESTUAK = {
     zinegotzirikEz: "The first-round file has no councillor data (in Iparralde, mostly municipalities that needed a second round)",
     zinegotzirikEzN: "municipalities without councillor data in the first-round file (in Iparralde, mostly those that needed a second round: Baiona, Miarritze…)",
     dhondtAzalpena: "Seats in the Parliament of Navarre are calculated here with the d'Hondt method and a 3 % threshold, from polling-station votes; checked against the official results.",
+    behinBehinekoa: "provisional", behinBehinekoaAzalpena: "Provisional election-night count (Spanish Ministry of the Interior results website), without the votes of residents abroad (CERA): those votes and the final results come with the general count by the electoral boards.",
     eserlekuIparralde: "In Iparralde (legislative, departmental, regional, presidential), seats are decided in the second round; the Behatokia only covers the first.",
     eserlekuEuropa: "In the European Parliament, Spain and France are each a single constituency: there is no seat allocation for Euskal Herria.",
     eserlekurikEz: "No seat data for this election.",
@@ -555,7 +559,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "b0ae8bfe0d68";
+const VERSION = "11951e4fce56";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -641,6 +645,10 @@ function izena(k) {
   if (zona(k) === "Azkenak") return `${T.zonak.Azkenak}: ` + (INFO[k].osagaiak || []).map(x => `${T.zonaLabur[eremua(x)] || ""} ${izena(x)}`).join(" + ");
   return `${T.mota[`${mota(k)}|${eremua(k)}`] || T.mota[mota(k)] || mota(k)} ${urtea(k)}`;
 }
+// Escrutinio provisional de la noche electoral (scripts/parse_difusion.py): la elección o alguna de las que forman lo que
+// se ve (Azkenak, la línea de tiempo). Su etiqueta, con la explicación al pasar por encima
+const behinBehinekoa = (k = state.hauteskundea) => [...((INFO[k] && INFO[k].osagaiak) || [k]), ...osagK(k)].some(x => INFO[x] && INFO[x].behinBehinekoa);
+const behinBehinekoEtiketa = (k) => (behinBehinekoa(k) ? ` <span class="badge" title="${T.behinBehinekoaAzalpena}">${T.behinBehinekoa}</span>` : "");
 // Hegoalde e Iparralde votan en fechas distintas: cada convocatoria se compara con la anterior del
 // mismo tipo y la misma zona (2026 con 2020 en Iparralde; legislativas con legislativas)
 const eremua = (k) => INFO[k].eremua || zona(k);  // EAE / Nafarroa dentro de Hegoalde
@@ -1451,7 +1459,7 @@ function laburpena() {
   // una elección concreta de solo la CAV o solo Nafarroa: ese es el ámbito (los datos traen «Hegoalde»)
   const bakarEremua = bakarrikDa() && ["EAE", "Nafarroa"].includes(eremua(state.hauteskundea)) ? eremua(state.hauteskundea) : null;
   const izenburua = bakarEremua ? eremuIzena(bakarEremua) : eh.n;
-  return `<div class="hdr"><div><h2>${esc(izenburua)}</h2><div class="meta">${T.motaLuzea[mota(state.hauteskundea)] || T.kat[state.mapa]} · ${zona(state.hauteskundea) === "Azkenak" ? izena(state.hauteskundea).replace(/^[^:]*: /, "") : urtea(state.hauteskundea)}${osag().izena ? ` + ${osag().izena}` : ""} · ${eh.nm} ${T.udalerri}</div></div>${folioBotoia()}</div>
+  return `<div class="hdr"><div><h2>${esc(izenburua)}</h2><div class="meta">${T.motaLuzea[mota(state.hauteskundea)] || T.kat[state.mapa]} · ${zona(state.hauteskundea) === "Azkenak" ? izena(state.hauteskundea).replace(/^[^:]*: /, "") : urtea(state.hauteskundea)}${osag().izena ? ` + ${osag().izena}` : ""} · ${eh.nm} ${T.udalerri}${behinBehinekoEtiketa()}</div></div>${folioBotoia()}</div>${behinBehinekoa() ? `<p class="hint">${T.behinBehinekoaAzalpena}</p>` : ""}
     <div class="kpis lau">${partKpi(eh, ehAur)}<div class="kpi"><div class="v">${fmt(bozkatzaileak)}</div><div class="k">${T.bozkatzaileak}</div></div><div class="kpi"><div class="v">${fmt(eh.censo)}</div><div class="k">${T.errolda}</div></div><div class="kpi"><div class="v">${eh.esc ? fmt(eh.esc) : "–"}</div><div class="k">${mota(state.hauteskundea) === "municipales" ? T.zinegotzi : T.eserleku}</div></div></div>
     <div class="lbl">${ikuspegia("eh", estaldura()) === "blokeak" ? T.botoakBlokeka : T.botoakAlderdika} · ${fmt(eh.vc)} ${T.hautagaitzenBotoak}${aldera() ? ` · Δ ${aldera()}` : ""}</div>${filas}
     <div class="lbl">${T.irabazitakoUdalerriak}${state.modua === "winner" ? ` · ${T.mapakoKoloreak}` : ""}</div>${won}${ceraZatia("eh", estaldura(), eh)}${legenda()}`;
@@ -1528,7 +1536,7 @@ function xehetasuna(id) {
   } else {
     tabla = r.c.map(c => `<div class="row"><span class="nm"><i class="sq" style="background:${FAM[c[1]] || FAM.LOCAL}"></i>${short(c[0])}</span><span class="val">${fmt(c[2])} · ${pct(c[3])} ${dfmt(delta(id, c))}${!agg && !esSec && mota(state.hauteskundea) === "municipales" ? ` · ${c[4]} z.` : ""}</span></div><div class="bar"><i style="width:${Math.min(100, c[3] || 0)}%;background:${FAM[c[1]] || FAM.LOCAL}"></i></div>`).join("");
   }
-  return `<div class="hdr"><div><h2>${titulo}</h2><div class="meta">${sub}</div></div>${folioBotoia()}${cierre}</div>
+  return `<div class="hdr"><div><h2>${titulo}</h2><div class="meta">${sub}${behinBehinekoEtiketa()}</div></div>${folioBotoia()}${cierre}</div>
     ${agg ? tarteAzalpena(id) : ""}<div class="kpis">${partKpi(r, pr0)}<div class="kpi"><div class="v">${fmt(r.censo)}</div><div class="k">${T.errolda}</div></div><div class="kpi"><div class="v">${pct(r.m)}</div><div class="k">${T.aldea12}</div></div></div>
     ${(r.m != null && r.m <= 10) || r.la ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${r.m != null && r.m <= 10 ? `<span class="badge">${T.lehian}</span>` : ""}${r.la ? `<span class="badge">${T.zerrendaIrekiak}</span>` : ""}</div>` : ""}
     <div class="rule"></div>${tabla}${ipaBarrutiak(id)}
@@ -2193,7 +2201,7 @@ function erakundeaHTML(e, k, h) {
   const c = e.c.map(x => [x[0], x[2]]).sort(ordena).map(([f, n]) => [f, n, FAM[f] || FAM.LOCAL, short(f)]);
   const barrutiak = e.barrutiak.length > 1 ? `<details class="barrutiak"${e.barrutiak.length <= 4 ? " open" : ""}><summary>${T.barrutika}</summary>` +
     e.barrutiak.map(b => `<div class="barr"><span class="bn">${esc(lurIzena(b.izena))} <b>${b.n}</b></span><span class="bc">${b.c.map(x => `<i style="background:${FAM[x[0]] || FAM.LOCAL};flex:${x[2]}" title="${short(x[0])} ${x[2]}">${x[2]}</i>`).join("")}</span></div>`).join("") + "</details>" : "";
-  return `<section class="erakundea"><div class="lbl">${erakIzena(e)} · ${urtea(k)}${e.iturria === "dhondt" ? ` <span class="badge" title="${T.dhondtAzalpena}">d'Hondt</span>` : ""}${aur ? ` <span class="aur">Δ ${urtea(aurrekoa(k))}</span>` : ""}</div>
+  return `<section class="erakundea"><div class="lbl">${erakIzena(e)} · ${urtea(k)}${e.iturria === "dhondt" ? ` <span class="badge" title="${T.dhondtAzalpena}">d'Hondt</span>` : ""}${e.iturria === "behin-behinekoa" ? ` <span class="badge" title="${T.behinBehinekoaAzalpena}">${T.behinBehinekoa}</span>` : ""}${aur ? ` <span class="aur">Δ ${urtea(aurrekoa(k))}</span>` : ""}</div>
     ${hemizikloa(c)}${zerrenda(c, e.guztira, aur ? eserMapa(aur.c) : null)}${barrutiak}</section>`;
 }
 // Concejales: suma por herrialde (Hegoalde por partidos, Iparralde por bloques) y de Euskal Herria (por bloques)
