@@ -563,7 +563,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "766b54516ea5";
+const VERSION = "e3087b4e8e96";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -1170,6 +1170,8 @@ const capas = [{ id: "fondo", type: "background", paint: { "background-color": M
 const opakutasunak = () => (state.satelitea ? [.92, .85, .62] : [1, .96, .9]);
 const betegarria = () => { const [h, g, b] = opakutasunak();
   return ["case", ["boolean", ["feature-state", "sel"], false], h, ["boolean", ["feature-state", "hover"], false], g, b]; };
+// Grosor del borde de una zona: la elegida y la que está bajo el puntero, gruesas; las demás, «oina»
+const lerroa = (oina) => ["case", ["boolean", ["feature-state", "sel"], false], 2.25, ["boolean", ["feature-state", "hover"], false], 2.2, oina];
 for (const k in GEO) capas.push(
   { id: k + "-fill", type: "fill", source: k, layout: { visibility: "none" },
     paint: { "fill-color": ["coalesce", ["get", "c"], NODATA],
@@ -1188,8 +1190,10 @@ for (const k in GEO) capas.push(
   { id: k + "-line", type: "line", source: k, layout: { visibility: "none" },
     paint: { "line-color": ["case", ["boolean", ["feature-state", "sel"], false], MAPA_K.nabarmen,
                             ["boolean", ["feature-state", "hover"], false], MAPA_K.nabarmen, MAPA_K.muga],
-             "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.25,
-                            ["boolean", ["feature-state", "hover"], false], 2.2, .7] } });
+             // municipios y secciones: de lejos (toda Euskal Herria, sobre todo en el móvil) la línea, fina, para que no se
+             // coma el color de los municipios; de cerca, como las demás
+             "line-width": ["muni", "sec"].includes(k) ? ["interpolate", ["linear"], ["zoom"], 7, lerroa(.15), 10, lerroa(.4), 12, lerroa(.7)]
+               : lerroa(.7) } });
 // Enclaves (Trebiñu, Argantzun y Villaverde Turtzioz): solo en las municipales y las europeas, y solo en el total de
 // Euskal Herria (scripts/konfig.py, ENKLABEAK). No están en el polígono de Euskal Herria ni en ningún nivel agregado:
 // por encima del nivel municipal se dibujan con esta capa, del color de Euskal Herria en su vista y con su propio
