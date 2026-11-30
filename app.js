@@ -158,6 +158,7 @@ const TESTUAK = {
     hutsaKanpoan: "Hauteskunde hau ez da eremu honetan egin",
     hutsaKantoia: "Kantonamendu honek ez zuen bozkatu 2011ko eskualdekoetan: kantonamenduen erdia baino ez zen berritu",
     sekziorikEz: "Hauteskunde hauetan ez dago sekzioko daturik: udalerri bakoitzeko emaitzak ikusten dira.",
+    hutsaUdalerrika: "Hauteskunde hauetan eremu honek oraindik ez du sekzioko daturik", sekziorikEzZona: (z) => `${z}: hauteskunde hauetan oraindik ez dago sekzioko daturik; udalerrika daude`,
     hutsaMuga: "Sekzio honek ez du emaitza propiorik hauteskunde honetan (sekzio-mugak aldatu ziren edo beste sekzio batekin batera bozkatu zuen). Ikusi udalerriaren datuak",
     hutsaIturririk: "Iturri ofizialean ez dago emaitzarik eremu honetarako (adibidez, zerrendarik aurkeztu ez zelako)",
     hutsaLegenda: "Marraduna: daturik ez (pasa sagua gainetik zergatia ikusteko)",
@@ -177,7 +178,7 @@ const TESTUAK = {
     zinegotzirikEz: "Lehen itzuliko fitxategian ez dago zinegotzien daturik (Iparraldean, bigarren itzulia behar izan zuten udalerriak, gehienbat)",
     zinegotzirikEzN: "udalerritan ez dago zinegotzien daturik lehen itzuliko fitxategian (Iparraldean, bigarren itzulia behar izan zutenak, gehienbat: Baiona, Miarritze…)",
     dhondtAzalpena: "Nafarroako Parlamentuko eserlekuak hemen kalkulatu dira, d'Hondt legearekin eta %3ko langarekin, mahaietako botoetatik; emaitza ofizialekin egiaztatuta.",
-    behinBehinekoa: "behin-behinekoa", behinBehinekoaAzalpena: "Hauteskunde-gaueko behin-behineko zenbaketa (Barne Ministerioaren emaitzen webgunea), atzerrian bizi direnen botorik (CERA) gabe: horiek eta behin betiko emaitzak hauteskunde-batzordeen zenbaketa orokorrean ematen dira.",
+    behinBehinekoa: "behin-behinekoa", behinBehinekoaAzalpena: "Hauteskunde-gaueko behin-behineko zenbaketa (Barne Ministerioaren emaitzen webgunea), atzerrian bizi direnen botorik (CERA) gabe: horiek eta behin betiko emaitzak hauteskunde-batzordeen zenbaketa orokorrean ematen dira. EAEko sekzioak: Eusko Jaurlaritzaren Hauteskunde Emaitzen Artxiboa; Nafarroan, udalerrika bakarrik.",
     eserlekuIparralde: "Iparraldean (legegileak, eskualdekoak, erregionalak, presidentzialak) bigarren itzulian erabakitzen dira eserlekuak; Behatokiak lehen itzulia bakarrik jasotzen du.",
     eserlekuEuropa: "Europako Parlamentuan Espainia eta Frantzia barruti bakarra dira: ez dago Euskal Herriko eserleku-banaketarik.",
     eserlekurikEz: "Hauteskunde honetarako ez dago eserleku-daturik.",
@@ -268,6 +269,7 @@ const TESTUAK = {
     hutsaKanpoan: "Esta elección no se celebra en esta zona",
     hutsaKantoia: "Este cantón no votó en las departamentales de 2011: solo se renovó la mitad de los cantones",
     sekziorikEz: "En estas elecciones no hay datos por sección: se ven los resultados de cada municipio.",
+    hutsaUdalerrika: "En estas elecciones esta zona todavía no tiene datos por sección", sekziorikEzZona: (z) => `${z}: en estas elecciones todavía no hay datos por sección, solo por municipio`,
     hutsaMuga: "Esta sección no tiene resultado propio en esta elección (cambiaron sus límites o votó junto con otra sección). Ver los datos del municipio",
     hutsaIturririk: "La fuente oficial no tiene resultados para esta zona (por ejemplo, porque no se presentó ninguna lista)",
     hutsaLegenda: "Rayado: sin datos (pasa el ratón por encima para ver el motivo)",
@@ -286,7 +288,7 @@ const TESTUAK = {
     zinegotzirikEz: "El fichero de primera vuelta no trae concejales (en Iparralde, sobre todo municipios que necesitaron segunda vuelta)",
     zinegotzirikEzN: "municipios sin datos de concejales en el fichero de primera vuelta (en Iparralde, sobre todo los que necesitaron segunda vuelta: Baiona, Miarritze…)",
     dhondtAzalpena: "Los escaños del Parlamento de Navarra se calculan aquí con la ley d'Hondt y la barrera del 3 %, a partir de los votos por mesa; comprobados con los resultados oficiales.",
-    behinBehinekoa: "provisional", behinBehinekoaAzalpena: "Escrutinio provisional de la noche electoral (web de resultados del Ministerio del Interior), sin el voto de los residentes en el extranjero (CERA): ese voto y los resultados definitivos llegan con el escrutinio general de las juntas electorales.",
+    behinBehinekoa: "provisional", behinBehinekoaAzalpena: "Escrutinio provisional de la noche electoral (web de resultados del Ministerio del Interior), sin el voto de los residentes en el extranjero (CERA): ese voto y los resultados definitivos llegan con el escrutinio general de las juntas electorales. Secciones de la CAV: Archivo de Resultados Electorales del Gobierno Vasco; en Nafarroa, solo por municipio.",
     eserlekuIparralde: "En Iparralde (legislativas, departamentales, regionales, presidenciales) los escaños se deciden en segunda vuelta; el Behatokia solo recoge la primera.",
     eserlekuEuropa: "En el Parlamento Europeo España y Francia son una circunscripción única: no hay reparto de escaños de Euskal Herria.",
     eserlekurikEz: "No hay datos de escaños para esta elección.",
@@ -375,6 +377,7 @@ const TESTUAK = {
     hutsaKanpoan: "Cette élection n'a pas lieu dans cette zone",
     hutsaKantoia: "Ce canton n'a pas voté aux cantonales de 2011 : seule la moitié des cantons était renouvelée",
     sekziorikEz: "Pas de données par section pour ces élections : on voit les résultats de chaque commune.",
+    hutsaUdalerrika: "Pour ces élections, cette zone n'a pas encore de données par section", sekziorikEzZona: (z) => `${z} : pas encore de données par section pour ces élections, seulement par commune`,
     hutsaMuga: "Cette section n'a pas de résultat propre à cette élection (ses limites ont changé ou elle a voté avec une autre section). Voir les données de la commune",
     hutsaIturririk: "La source officielle n'a pas de résultats pour cette zone (par exemple, faute de liste)",
     hutsaLegenda: "Hachuré : pas de données (survolez pour voir pourquoi)",
@@ -393,7 +396,7 @@ const TESTUAK = {
     zinegotzirikEz: "Le fichier du premier tour ne donne pas les conseillers (en Iparralde, surtout les communes qui ont eu besoin d'un second tour)",
     zinegotzirikEzN: "communes sans données de conseillers dans le fichier du premier tour (en Iparralde, surtout celles qui ont eu un second tour : Bayonne, Biarritz…)",
     dhondtAzalpena: "Les sièges du Parlement de Navarre sont calculés ici selon la méthode d'Hondt et le seuil de 3 %, à partir des voix par bureau ; vérifiés avec les résultats officiels.",
-    behinBehinekoa: "provisoire", behinBehinekoaAzalpena: "Dépouillement provisoire du soir de l'élection (site de résultats du ministère de l'Intérieur espagnol), sans le vote des résidents à l'étranger (CERA) : ce vote et les résultats définitifs arrivent avec le recensement général des commissions électorales.",
+    behinBehinekoa: "provisoire", behinBehinekoaAzalpena: "Dépouillement provisoire du soir de l'élection (site de résultats du ministère de l'Intérieur espagnol), sans le vote des résidents à l'étranger (CERA) : ce vote et les résultats définitifs arrivent avec le recensement général des commissions électorales. Sections de la CAB : Archives des résultats électoraux du Gouvernement basque ; en Navarre, seulement par commune.",
     eserlekuIparralde: "En Iparralde (législatives, départementales, régionales, présidentielle), les sièges se décident au second tour ; le Behatokia ne recueille que le premier.",
     eserlekuEuropa: "Au Parlement européen, l'Espagne et la France forment chacune une circonscription unique : il n'y a pas de répartition des sièges pour Euskal Herria.",
     eserlekurikEz: "Pas de données de sièges pour cette élection.",
@@ -482,6 +485,7 @@ const TESTUAK = {
     hutsaKanpoan: "This election is not held in this area",
     hutsaKantoia: "This canton did not vote in the 2011 cantonal elections: only half of the cantons were renewed",
     sekziorikEz: "No section-level data for these elections: the results shown are by municipality.",
+    hutsaUdalerrika: "No section-level data for this area in this election yet", sekziorikEzZona: (z) => `${z}: no section-level data in this election yet, only by municipality`,
     hutsaMuga: "This section has no result of its own in this election (its boundaries changed or it voted together with another section). See the municipality's data",
     hutsaIturririk: "The official source has no results for this area (for example, because no list stood)",
     hutsaLegenda: "Hatched: no data (hover to see why)",
@@ -500,7 +504,7 @@ const TESTUAK = {
     zinegotzirikEz: "The first-round file has no councillor data (in Iparralde, mostly municipalities that needed a second round)",
     zinegotzirikEzN: "municipalities without councillor data in the first-round file (in Iparralde, mostly those that needed a second round: Baiona, Miarritze…)",
     dhondtAzalpena: "Seats in the Parliament of Navarre are calculated here with the d'Hondt method and a 3 % threshold, from polling-station votes; checked against the official results.",
-    behinBehinekoa: "provisional", behinBehinekoaAzalpena: "Provisional election-night count (Spanish Ministry of the Interior results website), without the votes of residents abroad (CERA): those votes and the final results come with the general count by the electoral boards.",
+    behinBehinekoa: "provisional", behinBehinekoaAzalpena: "Provisional election-night count (Spanish Ministry of the Interior results website), without the votes of residents abroad (CERA): those votes and the final results come with the general count by the electoral boards. Sections in the BAC: Basque Government Electoral Results Archive; in Nafarroa, by municipality only.",
     eserlekuIparralde: "In Iparralde (legislative, departmental, regional, presidential), seats are decided in the second round; the Behatokia only covers the first.",
     eserlekuEuropa: "In the European Parliament, Spain and France are each a single constituency: there is no seat allocation for Euskal Herria.",
     eserlekurikEz: "No seat data for this election.",
@@ -563,7 +567,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "facbb7003c5f";
+const VERSION = "a1c8b80dfa8d";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -885,7 +889,10 @@ function sekzioa(dd, id) {
   if (dd.sec[id]) return dd.sec[id];
   if (dd.secAlias && dd.secAlias[id]) return dd.sec[dd.secAlias[id]];  // votó dentro de otra sección (web_geo.sekzio_aliasak)
   if (!dd._secMunis) dd._secMunis = new Set(Object.keys(dd.sec).map(s => s.slice(0, 5)));
-  return id.length === 10 && !dd._secMunis.has(id.slice(0, 5)) ? dd.muni[id.slice(0, 5)] : undefined;
+  // un municipio sin secciones: sus datos en cada sección, salvo en una zona en que la elección no tiene ninguna
+  // (Nafarroa el 29N: allí, sin datos, y el aviso de que solo los hay por municipio)
+  const zonaGabe = (dd.sekziorikEz || []).includes(id.startsWith("31") ? "Nafarroa" : "EAE");
+  return id.length === 10 && !dd._secMunis.has(id.slice(0, 5)) && !zonaGabe ? dd.muni[id.slice(0, 5)] : undefined;
 }
 // Si una sección se ve con los datos de otra (votó dentro de ella), cuál: «Bilbo · 05-014»; si no, null
 function sekzioBatera(id, y = state.hauteskundea) {
@@ -1116,10 +1123,13 @@ function hutsunea(level, id, y = state.hauteskundea) {
   const nork = zonak(y).get(z);
   if (!nork) return "kanpoan";
   if (mota(nork) === "departamentales" && urtea(nork).startsWith("2011")) return "kantoia";
-  if (level === "sec" && /^\d{10}$/.test(String(id)) && erregistroa("muni", String(id).slice(0, 5), y)) return "muga";
+  // una sección sin datos en un municipio con datos: la elección no tiene secciones en esa zona (Nafarroa el 29N, solo
+  // por municipio) o la sección no votó por su cuenta (límites cambiados)
+  if (level === "sec" && /^\d{10}$/.test(String(id)) && erregistroa("muni", String(id).slice(0, 5), y))
+    return INFO[nork] && (INFO[nork].sekziorikEz || []).includes(z) ? "udalerrika" : "muga";
   return "iturririk";
 }
-const HUTSA_TESTUA = { kanpoan: T.hutsaKanpoan, kantoia: T.hutsaKantoia, muga: T.hutsaMuga, iturririk: T.hutsaIturririk, ufezin: T.ufEzin };
+const HUTSA_TESTUA = { kanpoan: T.hutsaKanpoan, kantoia: T.hutsaKantoia, muga: T.hutsaMuga, udalerrika: T.hutsaUdalerrika, iturririk: T.hutsaIturririk, ufezin: T.ufEzin };
 const sucio = new Set(Object.keys(GEO));
 function garbitu(key) {
   if (!sucio.has(key) || !map.getSource(key)) return;
@@ -1560,7 +1570,7 @@ function xehetasuna(id) {
       <div class="kpis"><div class="kpi"><div class="v">${pct(u.total)}</div><div class="k">${T.aldeaGuztira}</div></div><div class="kpi"><div class="v">${pct(u.partU)}</div><div class="k">${T.parteUdal}</div></div><div class="kpi"><div class="v">${pct(u.partF)}</div><div class="k">${T.parteForu}</div></div></div><div class="rule"></div>${ufTaula(u)}`;
   }
   if (!r) {
-    const z = hutsunea(mailaAktiboa(), id), muni = z === "muga" ? String(id).slice(0, 5) : null;
+    const z = hutsunea(mailaAktiboa(), id), muni = ["muga", "udalerrika"].includes(z) ? String(id).slice(0, 5) : null;
     return `<div class="hdr"><div><h2>${name}</h2><div class="meta">${T.daturikEz} · ${izena(state.hauteskundea)}</div></div>${cierre}</div>
       ${z ? `<p class="hint">${HUTSA_TESTUA[z]}${muni ? `: <button class="lotura" id="munira">${esc(MUNIS[muni] ? MUNIS[muni].n : muni)}</button>` : ""}.</p>` : ""}`;
   }
@@ -2110,9 +2120,14 @@ map.on("zoomend", () => {
 map.on("load", () => { azkenMaila = mailaAktiboa(); });
 // Sin secciones en lo que se ve (Iparralde; el 29N, de momento solo por municipio): de cerca se ven los municipios, también
 // con «Sekzio zentsalak» elegido a mano, y un aviso fijo lo dice (para que no parezca que hay datos por sección)
+// Con secciones solo en parte (el 29N, la CAV sí y Nafarroa no), el aviso nombra las zonas sin ellas
 function sekOharraEguneratu() {
   const sec = state.maila === "sec" || (state.maila === "auto" && map.getZoom() >= AUTO.find(a => a[0] === "sec")[1]);
-  const o = $("#sekOharra"); o.textContent = T.sekziorikEz; o.hidden = !(sec && !sekzioakDaude());
+  const gabe = [...new Set([state.hauteskundea, ...((INFO[state.hauteskundea] || {}).osagaiak || []), ...osagK()]
+    .flatMap(x => (INFO[x] && INFO[x].sekziorikEz) || []))];
+  const o = $("#sekOharra");
+  o.textContent = !sekzioakDaude() ? T.sekziorikEz : gabe.map(z => T.sekziorikEzZona(eremuIzena(z))).join(" · ");
+  o.hidden = !(sec && (!sekzioakDaude() || gabe.length));
 }
 map.on("zoomend", sekOharraEguneratu);
 
