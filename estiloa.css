@@ -182,7 +182,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 /* menú plegado (ordenador): se desliza fuera y deja todo el ancho al mapa */
 @media (min-width: 701px) {
   #app.menurik-ez #rail { transform: translateX(calc(-100% - 40px)); opacity: 0; visibility: hidden; }
-  #app.menurik-ez #toast { left: 24px; }
+  #app.menurik-ez #toast, #app.menurik-ez #sekOharra { left: 24px; }
   @media (prefers-reduced-motion: no-preference) { #rail { transition: transform .22s ease, opacity .22s ease, visibility 0s linear .22s; }
     #app:not(.menurik-ez) #rail { transition: transform .22s ease, opacity .22s ease, visibility 0s; } }
 }
@@ -330,6 +330,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 #toast { position: absolute; left: 284px; top: 82px; z-index: 1100; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold); border: 1px solid var(--gold-line); background: var(--gold-panel); padding: 6px 10px; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { #toast:not([hidden]) { animation: agertu .18s ease-out; } }
+/* elección sin secciones vista de cerca (07-sala.js, sekOharraEguneratu): aviso fijo bajo el del nivel */
+#sekOharra { position: absolute; left: 284px; top: 120px; z-index: 1100; max-width: 340px; font: 500 13px/1.4 var(--f-body);
+  color: var(--ink-hi); border: 1px solid var(--gold-line); border-left: 3px solid var(--gold); background: var(--gold-panel);
+  padding: 8px 12px; pointer-events: none; }
 @keyframes agertu { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 #laguntza { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1300; width: min(440px, calc(100% - 32px));
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 30px 80px var(--sh-strong); padding: 20px 22px; }
@@ -347,7 +351,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
    sobre el satélite en los dos temas, oscuros sobre el papel al apagarlo. Peso 500, que es el
    máximo real de IBM Plex Mono (no hay 700 cargado: pedirlo da una negrita falsa). */
 #rail .lbl { text-shadow: none; color: var(--map-ink); font-weight: 500; }
-@media (max-width: 900px) { .kbd, .mode kbd { display: none; } #toast { left: 12px; top: 70px; } .maplibregl-ctrl-top-left { display: none; } }
+@media (max-width: 900px) { .kbd, .mode kbd { display: none; } #toast { left: 12px; top: 70px; } #sekOharra { left: 12px; top: 158px; max-width: calc(100% - 24px); } /* bajo la línea de tiempo */ .maplibregl-ctrl-top-left { display: none; } }
 
 
 /* ---- Página «Iturriak» ---- */
@@ -481,8 +485,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
   #rail { max-height: calc(100% - 92px - 222px); overflow-y: auto; scrollbar-width: thin; }  /* no tapa el semicírculo */
   .maplibregl-ctrl-top-left { top: 14px; left: 300px; }  /* a la derecha de la flecha del panel */
   #app.menurik-ez .maplibregl-ctrl-top-left { left: 34px; }
-  #toast { left: 350px; }
-  #app.menurik-ez #toast { left: 84px; }
+  #toast, #sekOharra { left: 350px; }
+  #app.menurik-ez #toast, #app.menurik-ez #sekOharra { left: 84px; }
 }
 .kanton { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-bottom: 1px solid var(--line-2); }
 .kanton .meta { font: 400 10.5px var(--f-mono); color: var(--dim); margin-left: 6px; }

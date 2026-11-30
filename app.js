@@ -157,6 +157,7 @@ const TESTUAK = {
     konparatzekoa: "Konparatzeko hauteskundea", hauteskundeMotak: "Hauteskunde motak",
     hutsaKanpoan: "Hauteskunde hau ez da eremu honetan egin",
     hutsaKantoia: "Kantonamendu honek ez zuen bozkatu 2011ko eskualdekoetan: kantonamenduen erdia baino ez zen berritu",
+    sekziorikEz: "Hauteskunde hauetan ez dago sekzioko daturik: udalerri bakoitzeko emaitzak ikusten dira.",
     hutsaMuga: "Sekzio honek ez du emaitza propiorik hauteskunde honetan (sekzio-mugak aldatu ziren edo beste sekzio batekin batera bozkatu zuen). Ikusi udalerriaren datuak",
     hutsaIturririk: "Iturri ofizialean ez dago emaitzarik eremu honetarako (adibidez, zerrendarik aurkeztu ez zelako)",
     hutsaLegenda: "Marraduna: daturik ez (pasa sagua gainetik zergatia ikusteko)",
@@ -266,6 +267,7 @@ const TESTUAK = {
     konparatzekoa: "Elección con la que comparar", hauteskundeMotak: "Tipos de elección",
     hutsaKanpoan: "Esta elección no se celebra en esta zona",
     hutsaKantoia: "Este cantón no votó en las departamentales de 2011: solo se renovó la mitad de los cantones",
+    sekziorikEz: "En estas elecciones no hay datos por sección: se ven los resultados de cada municipio.",
     hutsaMuga: "Esta sección no tiene resultado propio en esta elección (cambiaron sus límites o votó junto con otra sección). Ver los datos del municipio",
     hutsaIturririk: "La fuente oficial no tiene resultados para esta zona (por ejemplo, porque no se presentó ninguna lista)",
     hutsaLegenda: "Rayado: sin datos (pasa el ratón por encima para ver el motivo)",
@@ -372,6 +374,7 @@ const TESTUAK = {
     konparatzekoa: "Élection de comparaison", hauteskundeMotak: "Types d'élection",
     hutsaKanpoan: "Cette élection n'a pas lieu dans cette zone",
     hutsaKantoia: "Ce canton n'a pas voté aux cantonales de 2011 : seule la moitié des cantons était renouvelée",
+    sekziorikEz: "Pas de données par section pour ces élections : on voit les résultats de chaque commune.",
     hutsaMuga: "Cette section n'a pas de résultat propre à cette élection (ses limites ont changé ou elle a voté avec une autre section). Voir les données de la commune",
     hutsaIturririk: "La source officielle n'a pas de résultats pour cette zone (par exemple, faute de liste)",
     hutsaLegenda: "Hachuré : pas de données (survolez pour voir pourquoi)",
@@ -478,6 +481,7 @@ const TESTUAK = {
     konparatzekoa: "Election to compare with", hauteskundeMotak: "Election types",
     hutsaKanpoan: "This election is not held in this area",
     hutsaKantoia: "This canton did not vote in the 2011 cantonal elections: only half of the cantons were renewed",
+    sekziorikEz: "No section-level data for these elections: the results shown are by municipality.",
     hutsaMuga: "This section has no result of its own in this election (its boundaries changed or it voted together with another section). See the municipality's data",
     hutsaIturririk: "The official source has no results for this area (for example, because no list stood)",
     hutsaLegenda: "Hatched: no data (hover to see why)",
@@ -559,7 +563,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "1f7351310ce3";
+const VERSION = "766b54516ea5";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -634,6 +638,8 @@ function autoMailak() {
   const a = !ehGabe() ? AUTO : AUTO.filter(x => x[0] !== "eh").map((x, i) => i ? x : [x[0], 0, x[2]]);
   return sekzioakDaude() ? a : a.filter(x => x[0] !== "sec").map(x => x[0] === "muni" ? [x[0], x[1], 24] : x);
 }
+// El nivel elegido a mano; «Sekzio zentsalak» sin secciones en lo que se ve, los municipios (con el aviso del mapa)
+const mailaEraginkorra = () => (state.maila === "sec" && !sekzioakDaude() ? "muni" : state.maila);
 const NAME = {};
 for (const k in GEO) for (const f of GEO[k].features) { f.properties.fid = f.id; NAME[f.id] = esc(k === "eremua" ? eremuIzena(f.properties.name) : k === "territorio" ? lurIzena(f.properties.name) : f.properties.name); }
 
@@ -1250,7 +1256,7 @@ map.dragRotate.disable(); map.touchZoomRotate.disableRotation();
 
 // ---- niveles: en automático los gobierna el propio zoom, sin JS por frame ----
 function mailaAktiboa() {
-  if (state.maila !== "auto") return state.maila;
+  if (state.maila !== "auto") return mailaEraginkorra();
   const z = map.getZoom();
   for (const [k, lo, hi] of autoMailak()) if (z >= lo && z < hi) return k;
   return "sec";
@@ -1305,9 +1311,10 @@ function mugakIragazi(enklabeakIkusi) {
 // (móvil lento, pestaña en segundo plano, datos ya en caché). arrancar() (10-abiarazi.js) lo aplica todo al cargar.
 function ezarriMaila() {
   if (!estiloaPrest) return;
+  sekOharraEguneratu();
   enklabeakEzarri();
   for (const k in GEO) {
-    const vis = state.maila === "auto" ? autoMailak().some(a => a[0] === k) : k === state.maila;
+    const vis = state.maila === "auto" ? autoMailak().some(a => a[0] === k) : k === mailaEraginkorra();
     for (const suf of ["-fill", "-zeharra", "-hutsa", "-halo", "-line"]) {
       map.setLayoutProperty(k + suf, "visibility", vis ? "visible" : "none");
       if (vis) {
@@ -1958,7 +1965,7 @@ const levelSel = $("#level");
   }
 }
 levelSel.value = state.maila;  // puede venir del enlace (e=)
-levelSel.addEventListener("change", async () => { state.maila = levelSel.value; if (state.maila === "sec") await sekzioakKargatu(); else await mailaKargatu(state.maila); hautatu(null); ezarriMaila(); margotu(); });
+levelSel.addEventListener("change", async () => { state.maila = levelSel.value; if (mailaAktiboa() === "sec") await sekzioakKargatu(); else await mailaKargatu(mailaAktiboa()); hautatu(null); ezarriMaila(); margotu(); });
 map.on("zoomend", async () => {
   if (state.maila !== "auto") return;
   if (mailaAktiboa() === "sec") await sekzioakKargatu();  // primera vez en el nivel de secciones, o año distinto
@@ -2066,6 +2073,13 @@ map.on("zoomend", () => {
   azkenMaila = m;
 });
 map.on("load", () => { azkenMaila = mailaAktiboa(); });
+// Sin secciones en lo que se ve (Iparralde; el 29N, de momento solo por municipio): de cerca se ven los municipios, también
+// con «Sekzio zentsalak» elegido a mano, y un aviso fijo lo dice (para que no parezca que hay datos por sección)
+function sekOharraEguneratu() {
+  const sec = state.maila === "sec" || (state.maila === "auto" && map.getZoom() >= AUTO.find(a => a[0] === "sec")[1]);
+  const o = $("#sekOharra"); o.textContent = T.sekziorikEz; o.hidden = !(sec && !sekzioakDaude());
+}
+map.on("zoomend", sekOharraEguneratu);
 
 // Euskal Herria osoa: lo mismo que el primer paso de la ruta de arriba
 const osoa = () => $("#crumb button").click();
