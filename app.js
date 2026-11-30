@@ -567,7 +567,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "a1c8b80dfa8d";
+const VERSION = "8fe74239578e";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -3003,7 +3003,9 @@ $("#body").addEventListener("click", async (e) => {
 const BILAKAERA = {};  // fichero → datos (o null si no hay)
 let bilKat = null;     // tipo elegido en la ficha; null = el del mapa
 let bilMota = null;    // dentro del tipo, la elección (p. ej. legislativas o presidenciales en Iparralde)
-const BIL_GUTXIENEZ = 4, BIL_LERRO_MAX = 7;  // una familia sale en el gráfico si llega al 4 % alguna vez; como mucho 7
+// una familia sale en el gráfico si llega al 4 % alguna vez: las 7 que más alto llegaron y, además, las que llegan al 4 % en
+// la última elección (Vox en las generales de 2026 en Nafarroa)
+const BIL_GUTXIENEZ = 4, BIL_LERRO_MAX = 7;
 // bloques que salen siempre que estén, aunque no lleguen al 4 %: EH Bai con las izquierdas (legislativas de 2024, en el Nouveau
 // Front Populaire), que es un bloque propio y no el de EH Bai de siempre
 const BIL_BETI = ["EH Bai + Ezkerrak"];
@@ -3091,10 +3093,11 @@ function bilakaeraOrria() {
   if (motak.length > 1) ks = ks.filter(k => mota(k) === m);
   const azpi = motak.length > 1 ? `<div class="chips bil-katak bil-motak" role="group">${motak.map(x => `<button type="button" class="chip" data-bilmota="${x}" aria-pressed="${x === m}">${T.mota[x] || x}</button>`).join("")}</div>` : "";
   const chips = `<div class="chips bil-katak" role="group" aria-label="${T.hauteskundeMotak}">${katak.map(t => `<button type="button" class="chip" data-bilkat="${t}" aria-pressed="${t === kat}">${T.kat[t] || t}</button>`).join("")}</div>`;
-  // familias del gráfico: las que llegan al 4 % alguna vez, por su máximo
+  // familias del gráfico: las que llegan al 4 % alguna vez, por su máximo (las 7 primeras y las que llegan en la última)
   const max = {}; for (const k of ks) for (const [f, p] of bilSarrerak(H[k], kat)) max[f] = Math.max(max[f] || 0, p);
   const izenak = bilIzenak(ks.map(k => H[k]), kat);
-  const lerroak = Object.keys(max).filter(f => max[f] >= BIL_GUTXIENEZ).sort((a, b) => max[b] - max[a]).slice(0, BIL_LERRO_MAX);
+  const lerroak = Object.keys(max).filter(f => max[f] >= BIL_GUTXIENEZ).sort((a, b) => max[b] - max[a])
+    .filter((f, n) => n < BIL_LERRO_MAX || bilPct(H[ks[ks.length - 1]], f, kat) >= BIL_GUTXIENEZ);
   for (const f of BIL_BETI) if (max[f] && !lerroak.includes(f)) lerroak.push(f);
   lerroak.sort((a, b) => (bilPct(H[ks[ks.length - 1]], b, kat) ?? -1) - (bilPct(H[ks[ks.length - 1]], a, kat) ?? -1));  // leyenda: por el último resultado
   const azkena = ks[ks.length - 1], aurrekoa = ks[ks.length - 2];
