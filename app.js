@@ -563,7 +563,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "290276f642a1";
+const VERSION = "65f029bdf174";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -593,6 +593,16 @@ let ESERLEKUAK = {};  // escaños por institución (pestaña Eserlekuak): se car
 const lokalak = () => state.mapa === "udal" ? T.tokikoak : T.gainontzekoak;
 // Nombre de una familia o un bloque, sin fecha (Bilakaera: una línea para toda la serie)
 const famIzena = (f) => f === "LOCAL" ? lokalak() : esc(T.blokeak[f] || INDEX.corta[f] || f);  // bloques, en el idioma elegido
+// Generales de Hegoalde («Estatua»): el PP y UPN, en una fila «PP + UPN» donde se presentan los dos; donde solo hay uno, con
+// lo suyo («PP» en la CAV; «UPN-PP» o «NA+» en Nafarroa). Al comparar una elección con otra, la misma fuerza (scripts/pp_upn.py)
+const PP_UPN = new Set(["PP", "UPN", "UPN-PP", "NA+", "PP + UPN"]);
+const famTaldea = (f, kat = state.mapa) => (kat === "estatu" && PP_UPN.has(f) ? "PP + UPN" : f);
+// De cada fuerza (famTaldea), el nombre de la última elección en que se presentó: [[familia, …], …] de más antigua a más nueva
+function taldeIzenak(zerrendak, kat) {
+  const izenak = {};
+  for (const z of zerrendak) for (const [f] of z || []) izenak[famTaldea(f, kat)] = f;
+  return izenak;
+}
 // Las siglas cambian con los años (EB / IU → Podemos / IU → Podemos / Sumar, web_konfig.FAMILIA_SIGLAK): en el panel,
 // las de la elección que se ve. Se resuelven una vez por elección (short() se llama en cada fila).
 const dataIzen = (s) => { const [y, m] = String(s).split("-").map(Number); return y + ((m || 1) - 1) / 12; };
@@ -1061,7 +1071,7 @@ function color(level, id) {
   const oy = state.konparatu;
   if (!oy) return NODATA;
   const a = erregistroa(level, id, oy), b = r;
-  if (a && b) return a.gf === b.gf ? CHANGE.same : CHANGE.flip;
+  if (a && b) return famTaldea(a.gf) === famTaldea(b.gf) ? CHANGE.same : CHANGE.flip;
   if (b) return CHANGE.new;
   return NODATA;
 }
@@ -1416,7 +1426,7 @@ const aldera = () => state.modua === "compare" ? (state.konparatu !== state.haut
   : aurrekoak().length < osagaiak().length ? "" : aurrekoak().map(x => `${ZONA_LABUR[eremua(x)] && osagaiak().length > 1 ? ZONA_LABUR[eremua(x)] + " " : ""}${izena(x)}`).join(" + ");
 function delta(id, c, level) {
   const pr = aurrekoErregistroa(level || mailaAktiboa(), level === "eh" ? estaldura() : id); if (!pr) return null;
-  const m = c[1] === "LOCAL" ? pr.c.find(x => x[0] === c[0]) : pr.c.find(x => x[1] === c[1]);
+  const m = c[1] === "LOCAL" ? pr.c.find(x => x[0] === c[0]) : pr.c.find(x => famTaldea(x[1]) === famTaldea(c[1]));
   return m && m[3] != null && c[3] != null ? Math.round((c[3] - m[3]) * 10) / 10 : null;
 }
 function argibidea(id) {
@@ -1476,7 +1486,7 @@ function laburpena() {
   const filas = eh.c.slice(0, 8).map(c => `<div class="row"><span class="nm"><i class="sq" style="background:${FAM[c[0]] || FAM.LOCAL}"></i>${short(c[0])}</span><span class="val"><span class="botoak">${fmt(c[2])}</span> ${pct(c[3])} ${dfmt(delta("EH", c, "eh"))}</span></div><div class="bar"><i style="width:${Math.min(100, c[3] || 0)}%;background:${FAM[c[0]] || FAM.LOCAL}"></i></div>`).join("");
   const bozkatzaileak = eh.part != null && eh.censo ? Math.round(eh.part * eh.censo / 100) : null;  // baliozkoak + zuriak + baliogabeak
   // todos los colores que aparecen en el mapa (hace de legenda del modo Irabazlea)
-  const won = Object.entries(eh.won).sort((a,b)=>b[1]-a[1]).map(([f,n])=>`<div class="legend"><div class="li"><i class="sq" style="background:${FAM[f] || FAM.LOCAL}"></i>${short(f)}<span class="cnt">${n}${ehAur && ehAur.won ? " " + dsfmt(n - (ehAur.won[f] || 0)) : ""}</span></div></div>`).join("");
+  const won = Object.entries(eh.won).sort((a,b)=>b[1]-a[1]).map(([f,n])=>`<div class="legend"><div class="li"><i class="sq" style="background:${FAM[f] || FAM.LOCAL}"></i>${short(f)}<span class="cnt">${n}${ehAur && ehAur.won ? " " + dsfmt(n - Object.entries(ehAur.won).reduce((s, [g, x]) => s + (famTaldea(g) === famTaldea(f) ? x : 0), 0)) : ""}</span></div></div>`).join("");
   // una elección concreta de solo la CAV o solo Nafarroa: ese es el ámbito (los datos traen «Hegoalde»)
   const bakarEremua = bakarrikDa() && ["EAE", "Nafarroa"].includes(eremua(state.hauteskundea)) ? eremua(state.hauteskundea) : null;
   const izenburua = bakarEremua ? eremuIzena(bakarEremua) : eh.n;
@@ -1550,9 +1560,10 @@ function xehetasuna(id) {
   let tabla;
   if (state.modua === "compare" && oy !== state.hauteskundea) {
     const pr = erreg(id, oy) || { c: [] };
-    const keys = [...new Map([...r.c, ...pr.c].map(c => [c[1] === "LOCAL" ? c[0] : c[1], c])).values()];
+    const gakoa = (c) => c[1] === "LOCAL" ? c[0] : famTaldea(c[1]);  // el PP y UPN en las generales: la misma fuerza
+    const keys = [...[...r.c, ...pr.c].reduce((m, c) => m.has(gakoa(c)) ? m : m.set(gakoa(c), c), new Map()).values()];
     tabla = `<div class="cmp"><span class="h">${T.hautagaitza}</span><span class="h num">${urtea(oy)}</span><span class="h num">${urtea(state.hauteskundea)}</span><span class="h num">Δ</span>` +
-      keys.map(c => { const a = c[1]==="LOCAL" ? pr.c.find(x=>x[0]===c[0]) : pr.c.find(x=>x[1]===c[1]); const b = c[1]==="LOCAL" ? r.c.find(x=>x[0]===c[0]) : r.c.find(x=>x[1]===c[1]);
+      keys.map(c => { const a = pr.c.find(x => gakoa(x) === gakoa(c)); const b = r.c.find(x => gakoa(x) === gakoa(c));
         return `<span class="nm"><i class="sq" style="background:${FAM[c[1]] || FAM.LOCAL}"></i> ${short(c[1]==="LOCAL"?c[0]:c[1])}</span><span class="num">${a?pct(a[3]):"–"}</span><span class="num">${b?pct(b[3]):"–"}</span><span class="num">${a&&b&&a[3]!=null&&b[3]!=null?dfmt(Math.round((b[3]-a[3])*10)/10):"–"}</span>`; }).join("") + `</div>`;
   } else {
     tabla = r.c.map(c => `<div class="row"><span class="nm"><i class="sq" style="background:${FAM[c[1]] || FAM.LOCAL}"></i>${short(c[0])}</span><span class="val">${fmt(c[2])} · ${pct(c[3])} ${dfmt(delta(id, c))}${!agg && !esSec && mota(state.hauteskundea) === "municipales" ? ` · ${c[4]} z.` : ""}</span></div><div class="bar"><i style="width:${Math.min(100, c[3] || 0)}%;background:${FAM[c[1]] || FAM.LOCAL}"></i></div>`).join("");
@@ -2182,6 +2193,11 @@ function hemizikloa(c) {  // c: [[gakoa, eserlekuak, kolorea, izena]]
 // Variación de escaños (enteros): ▲ 2 / ▼ 1 / =
 const dsfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${d > 0 ? "▲" : d < 0 ? "▼" : "="}${d ? " " + Math.abs(d) : ""}</span>`;
 function zerrenda(c, N, aurrekoa) {  // filas: color, nombre, escaños y, si hay con qué comparar, su variación
+  if (aurrekoa) {  // el PP y UPN en las generales: la misma fuerza, con el nombre de ahora (famTaldea)
+    const orain = new Map(c.map(([g]) => [famTaldea(g), g])), a = {};
+    for (const [g, n] of Object.entries(aurrekoa)) { const h = orain.get(famTaldea(g)) || g; a[h] = (a[h] || 0) + n; }
+    aurrekoa = a;
+  }
   return `<div class="eser-zer">${c.map(([g, n, kol, izen]) => `<div class="row"><span class="nm"><i class="sq" style="background:${kol}"></i>${izen}</span><span class="val">${typeof n === "number" ? fmt(n) : n}${aurrekoa ? " " + dsfmt((typeof n === "number" ? n : 0) - (aurrekoa[g] || 0)) : ""}</span></div>`).join("")}` +
     (aurrekoa ? Object.entries(aurrekoa).filter(([g, n]) => n && !c.some(x => x[0] === g)).map(([g, n]) =>  // los que ya no tienen escaño
       `<div class="row galdu"><span class="nm"><i class="sq" style="background:${FAM[g] || FAM.LOCAL}"></i>${short(g)}</span><span class="val">0 ${dsfmt(-n)}</span></div>`).join("") : "") + "</div>" +
@@ -2426,12 +2442,13 @@ function folioBilakaera(z, kat, bil) {
   const H = bil.hk ? bil.hk[kat] || {} : Object.fromEntries(Object.entries(bil.h || {}).filter(([k]) => INDEX.kategoriak[kat].includes(k)));
   return Object.keys(H).filter((k) => bilSerian(kat, k)).sort((a, b) => dataZ(a) - dataZ(b)).map((k) => ({ k, e: H[k] }));  // como «Bilakaera»
 }
-const folioPct = (e, f) => { const r = e[3].find((x) => x[0] === f); return r ? r[1] : null; };
+const folioPct = (e, f) => { const r = e[3].find((x) => x[0] === f || (f === "PP + UPN" && PP_UPN.has(x[0]))); return r ? r[1] : null; };  // como bilPct
 // Puntos de más o de menos que su herrialde, su ámbito y Euskal Herria, familia a familia
 function folioAldeak(z, kat) {
   const d = datuak(folioBizirik(kat)); if (!d) return null;
-  const pcts = (r) => (r ? Object.fromEntries(r.c.map((c) => [c[1], c[3]])) : {});
-  const nirea = pcts(folioErreg(z, folioBizirik(kat)));
+  // por fuerza (famTaldea: en las generales, el «PP» de Bizkaia frente al «PP + UPN» de Hegoalde), con el nombre de aquí
+  const pcts = (r) => (r ? Object.fromEntries(r.c.map((c) => [famTaldea(c[1], kat), c[3]])) : {});
+  const hemen = folioErreg(z, folioBizirik(kat)), nirea = pcts(hemen), izenak = taldeIzenak([hemen && hemen.c.map((c) => [c[1]])], kat);
   if (!Object.keys(nirea).length) return null;
   const lur = z.maila === "muni" ? MUNIS[z.id].t : z.maila === "territorio" ? z.raw : z.rawT;
   const bera = { territorio: "herrialdea", eremua: "eremua", eh: "eh" }[z.maila];  // una zona no se compara consigo misma
@@ -2445,7 +2462,7 @@ function folioAldeak(z, kat) {
   }
   if (!ref.length) return null;
   const fam = Object.keys(nirea).filter((f) => nirea[f] != null).sort((a, b) => nirea[b] - nirea[a]);
-  return { fam, nirea, ref };
+  return { fam, nirea, ref, izenak };
 }
 
 // Todo lo que el folio necesita, descargado (lo que ya esté en memoria no se vuelve a pedir)
@@ -2684,7 +2701,7 @@ function foAldeak(doc, z, kat, y) {
   a.ref.forEach((ref, i) => foT(doc, FO_ERTZA + wIzen + wPct + i * wZut, y, foMoztu(doc, ref.etiketa, wZut - 4, "Saira", 7), "Saira", 7, FO_ILUN, wZut - 4, "C"));
   y += FO_ALDE_GOIBURUA;
   for (const fam of a.fam.slice(0, kop)) {
-    foTxipa(doc, FO_ERTZA, y, fam, foLabur(fam, kat), wIzen, 8);
+    foTxipa(doc, FO_ERTZA, y, a.izenak[fam] || fam, foLabur(a.izenak[fam] || fam, kat), wIzen, 8);
     foT(doc, FO_ERTZA + wIzen, y, foPct(a.nirea[fam]), "MonoM", 8, FO_TINTA, wPct, "R");
     a.ref.forEach((ref, i) => {
       if (ref.p[fam] == null) return;
@@ -2705,8 +2722,8 @@ function foGrafikoa(doc, z, kat, x, y, w, h, D) {
   const bil = folioBilakaera(z, kat, D.bil);
   foT(doc, x, y, T.kat[kat] || kat, "SairaM", 9, FO_TINTA_HI, w);
   if (!bil.length) { foT(doc, x, y + 5.5, T.daturikEz, "Saira", 7.5, FO_ILUN, w); return; }
-  const azk = bil.at(-1).e;
-  const fam = [...new Set(bil.flatMap((b) => b.e[3].map((p) => p[0])))]
+  const azk = bil.at(-1).e, izenak = taldeIzenak(bil.map((b) => b.e[3]), kat);  // el PP y UPN: una línea (famTaldea)
+  const fam = [...new Set(bil.flatMap((b) => b.e[3].map((p) => famTaldea(p[0], kat))))]
     .sort((a, b) => (folioPct(azk, b) ?? -1) - (folioPct(azk, a) ?? -1)).slice(0, 5);
   for (const f of BIL_BETI) if (!fam.includes(f) && bil.some((b) => folioPct(b.e, f))) fam.push(f);  // como «Bilakaera»
   const gx = x + 7, gy = y + 6, gw = w - 7, gh = h - 20;
@@ -2720,7 +2737,7 @@ function foGrafikoa(doc, z, kat, x, y, w, h, D) {
   const n = bil.length, xs = bil.map((_b, i) => gx + (n > 1 ? gw * i / (n - 1) : gw / 2));
   doc.setLineWidth(0.5);
   for (const f of fam) {
-    const kol = foKol(f); doc.setDrawColor(kol[0], kol[1], kol[2]);
+    const kol = foKol(izenak[f] || f); doc.setDrawColor(kol[0], kol[1], kol[2]);
     let aurrekoa = null;
     bil.forEach((b, i) => {
       const v = folioPct(b.e, f);
@@ -2738,7 +2755,7 @@ function foGrafikoa(doc, z, kat, x, y, w, h, D) {
   });
   foT(doc, x, y + h - 9.5, `${foHandiz(T.partehartzea)}: ${foPct(bil[0].e[0])} (${urtea(bil[0].k).slice(0, 4)}) ${T.folio.eta} ${foPct(azk[0])} (${urtea(bil.at(-1).k).slice(0, 4)})`,
     "Mono", 6.5, FO_LAUSO, w);
-  fam.slice(0, 3).forEach((f, i) => foTxipa(doc, x + i * (w / 3), y + h - 5, f, foLabur(f, kat), w / 3, 6.5));
+  fam.slice(0, 3).forEach((f, i) => foTxipa(doc, x + i * (w / 3), y + h - 5, izenak[f] || f, foLabur(izenak[f] || f, kat), w / 3, 6.5));
 }
 
 // El hueco que deja la rejilla: la elección vigente frente a la anterior, quién sube y quién baja
@@ -2753,7 +2770,7 @@ function foAldaketa(doc, z, kat, x, y, w, h, D) {
   let yy = y + 15;
   const fam = azk.e[3].map((p) => p[0]).sort((a, b) => (folioPct(azk.e, b) ?? -1) - (folioPct(azk.e, a) ?? -1));
   for (const f of fam.slice(0, 6)) {
-    const v = folioPct(azk.e, f), aurv = folioPct(aur.e, f);
+    const v = folioPct(azk.e, f), aurv = folioPct(aur.e, famTaldea(f, kat));  // el PP y UPN: la misma fuerza
     foTxipa(doc, x, yy, f, foLabur(f, kat), w - 26, 7.5);
     foT(doc, x + w - 26, yy, foPct(v), "Mono", 7.5, FO_LAUSO, 14, "R");
     foT(doc, x + w - 11, yy, aurv == null ? T.folio.berria : foPtu(Math.round((v - aurv) * 100) / 100),
@@ -2998,18 +3015,20 @@ function bilGrafikoa(ks, h, lerroak, kat) {
     const x = xs(ks.find(k => urtea(k).startsWith(u))); if (x - azkenX < 26) continue;
     s += `<text class="bil-ax" x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle">${u}</text>`; azkenX = x;
   }
+  const izenak = taldeIzenak(ks.map(k => h[k] && h[k][3]), kat);
   for (const f of lerroak) {
-    const kol = FAM[f] || FAM.LOCAL, pts = ks.map(k => [k, bilPct(h[k], f)]).filter(p => p[1] != null);
+    const kol = FAM[izenak[f] || f] || FAM.LOCAL, pts = ks.map(k => [k, bilPct(h[k], f)]).filter(p => p[1] != null);
     // la línea se corta donde la familia no se presentó y donde cambia lo que cubre la elección: tramos de elecciones seguidas
     const tramoak = [[]];
     ks.forEach((k, i) => { const v = bilPct(h[k], f); if (v == null || (i && bilGakoa(h[k]) !== bilGakoa(h[ks[i - 1]]))) tramoak.push([]); if (v != null) tramoak[tramoak.length - 1].push([k, v]); });
     for (const t of tramoak) if (t.length > 1) s += `<polyline class="bil-l" stroke="${kol}" points="${t.map(([k, v]) => `${xs(k).toFixed(1)},${ys(v).toFixed(1)}`).join(" ")}"/>`;
     for (const [k, v] of pts) { const est = bilEstaldura(h[k]);
-      s += `<circle class="bil-p" cx="${xs(k).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="3.2" fill="${kol}"${est ? ` style="fill:var(--panel-solid);stroke:${kol}"` : ""}><title>${bilIzena(f, kat)} · ${izena(k)}${est ? ` (${est})` : ""}: ${pct(v)}</title></circle>`; }
+      s += `<circle class="bil-p" cx="${xs(k).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="3.2" fill="${kol}"${est ? ` style="fill:var(--panel-solid);stroke:${kol}"` : ""}><title>${bilIzena(izenak[f] || f, kat)} · ${izena(k)}${est ? ` (${est})` : ""}: ${pct(v)}</title></circle>`; }
   }
   return `<svg class="bil-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T.bilakaeraGrafikoa}">${s}</svg>`;
 }
-const bilPct = (e, f) => { if (!e) return null; const r = e[3].find(x => x[0] === f); return r ? r[1] : null; };  // null: no se presentó
+// % de una familia o fuerza («PP + UPN», solo en «Estatua»: el PP y UPN con cualquiera de sus nombres, famTaldea); null: no se presentó
+const bilPct = (e, f) => { if (!e) return null; const r = e[3].find(x => x[0] === f || (f === "PP + UPN" && PP_UPN.has(x[0]))); return r ? r[1] : null; };
 
 function bilakaeraOrria() {
   const b = bilHautaketa();
@@ -3037,14 +3056,15 @@ function bilakaeraOrria() {
   const azpi = motak.length > 1 ? `<div class="chips bil-katak bil-motak" role="group">${motak.map(x => `<button type="button" class="chip" data-bilmota="${x}" aria-pressed="${x === m}">${T.mota[x] || x}</button>`).join("")}</div>` : "";
   const chips = `<div class="chips bil-katak" role="group" aria-label="${T.hauteskundeMotak}">${katak.map(t => `<button type="button" class="chip" data-bilkat="${t}" aria-pressed="${t === kat}">${T.kat[t] || t}</button>`).join("")}</div>`;
   // familias del gráfico: las que llegan al 4 % alguna vez, por su máximo
-  const max = {}; for (const k of ks) for (const [f, p] of H[k][3]) max[f] = Math.max(max[f] || 0, p);
+  const max = {}; for (const k of ks) for (const [f0, p] of H[k][3]) { const f = famTaldea(f0, kat); max[f] = Math.max(max[f] || 0, p); }
+  const izenak = taldeIzenak(ks.map(k => H[k][3]), kat);
   const lerroak = Object.keys(max).filter(f => max[f] >= BIL_GUTXIENEZ).sort((a, b) => max[b] - max[a]).slice(0, BIL_LERRO_MAX);
   for (const f of BIL_BETI) if (max[f] && !lerroak.includes(f)) lerroak.push(f);
   lerroak.sort((a, b) => (bilPct(H[ks[ks.length - 1]], b) ?? -1) - (bilPct(H[ks[ks.length - 1]], a) ?? -1));  // leyenda: por el último resultado
   const azkena = ks[ks.length - 1], aurrekoa = ks[ks.length - 2];
   // Δ solo entre elecciones que cubren lo mismo
   const legenda = lerroak.map(f => { const v = bilPct(H[azkena], f), a = aurrekoa && bilGakoa(H[aurrekoa]) === bilGakoa(H[azkena]) ? bilPct(H[aurrekoa], f) : null;
-    return `<div class="bil-leg"><i class="sq" style="background:${FAM[f] || FAM.LOCAL}"></i><span class="nm">${bilIzena(f, kat)}</span><span class="num">${pct(v)}</span>${a != null && v != null ? dfmt(v - a) : "<span></span>"}</div>`; }).join("");
+    return `<div class="bil-leg"><i class="sq" style="background:${FAM[izenak[f] || f] || FAM.LOCAL}"></i><span class="nm">${bilIzena(izenak[f] || f, kat)}</span><span class="num">${pct(v)}</span>${a != null && v != null ? dfmt(v - a) : "<span></span>"}</div>`; }).join("");
   const udal = kat === "udal";
   const taula = `<div class="bil-taula${udal ? " udal" : ""}"><span class="h">${T.hauteskundea}</span><span class="h">${T.irabazlea}</span><span class="h num">${T.partaidetza}</span>${udal ? `<span class="h num">${T.zinegotziakLabur}</span>` : ""}` +
     ks.slice().reverse().map(k => { const [part, , esc_, c] = H[k], g = c[0];
