@@ -563,7 +563,7 @@ const dfmt = (d) => d == null ? "" : `<span class="${d > 0 ? "up" : d < 0 ? "dow
 const BASE = (() => { let b = location.href.split(/[?#]/)[0]; if (/\.html?$/i.test(b)) b = b.slice(0, b.lastIndexOf("/") + 1); if (!b.endsWith("/")) b += "/"; return b; })();
 // Huella del contenido de data/ y geo/ (la pone build_map.py). Va en la URL de cada fichero: si los
 // datos cambian, cambia la URL y el navegador no reutiliza la copia vieja de su caché.
-const VERSION = "673e293710ed";
+const VERSION = "290276f642a1";
 // Los datos se cargan con fetch() desde el propio sitio (Cloudflare Pages o python -m http.server)
 const load = async (u) => {
   const r = await fetch(new URL(`${u}?v=${VERSION}`, BASE).href, { cache: "force-cache" });
@@ -675,7 +675,10 @@ state.hauteskundea = azkena(); state.konparatu = aurrekoa(state.hauteskundea) ||
 // ---- estado en la URL: #k=estatu&y=presidenciales_2022-04&m=winner&e=eskualdea&s=48020&p=-1.6,43.0,8.2 ----
 // Así una vista concreta se puede compartir con un enlace. Se lee al abrir y se reescribe en cada cambio.
 const URL0 = new URLSearchParams(location.hash.slice(1));
-if (INDEX.kategoriak[URL0.get("k")]) state.mapa = URL0.get("k");
+// Sin tipo en el enlace, el de las últimas elecciones celebradas (las generales de 2026: Estatua), con su «Azkenak»
+const azkenKategoria = () => Object.entries(INDEX.kategoriak)
+  .map(([kat, ks]) => [kat, Math.max(...ks.filter(k => zona(k) !== "Azkenak").map(dataZ))]).sort((a, b) => b[1] - a[1])[0][0];
+state.mapa = INDEX.kategoriak[URL0.get("k")] ? URL0.get("k") : azkenKategoria();
 state.hauteskundea = hauteskundeak().includes(URL0.get("y")) ? URL0.get("y") : azkena();
 state.konparatu = hauteskundeak().includes(URL0.get("c")) ? URL0.get("c") : aurrekoa(state.hauteskundea) || state.hauteskundea;
 if (MODOS.includes(URL0.get("m"))) state.modua = URL0.get("m");
